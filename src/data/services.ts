@@ -73,7 +73,7 @@ export const services: Service[] = [
     slug: "boda",
     name: "Bodas",
     category: "Celebraciones",
-    cover: "/images/BODA.jpeg",
+    cover: "https://i.ibb.co/7NbRDtVL/FB-IMG-1795991700281.webp",
     title: { lead: "Capturamos tu gran día", accent: "con elegancia." },
     intro: [
       "En Pineda Photography entendemos que tu boda es un evento único e irrepetible. Nos especializamos en capturar la emoción, la alegría y los detalles más significativos de este día especial.",
@@ -144,7 +144,7 @@ export const services: Service[] = [
     slug: "quince-años",
     name: "15 años",
     category: "Celebraciones",
-    cover: "/images/15 ANNOS.jpeg",
+    cover: "https://i.ibb.co/wNmdnxWx/15a-os24.webp",
     title: { lead: "Celebra tus 15 años", accent: "con magia." },
     intro: [
       "En Pineda Photography capturamos la esencia de este día tan especial. Cada sonrisa, cada emoción y cada momento inolvidable quedará inmortalizado en fotografías llenas de vida.",
@@ -181,7 +181,7 @@ export const services: Service[] = [
     slug: "cumpleanos",
     name: "Cumpleaños",
     category: "Celebraciones",
-    cover: "/images/CUMPLEANOS.jpeg",
+    cover: "https://i.ibb.co/QLY0cKg/FB-IMG-1795992090992.webp",
     title: { lead: "Celebramos", accent: "cada año contigo." },
     intro: [
       "Un cumpleaños reúne a las personas que más quieres. Nos encargamos de capturar las risas, los abrazos y cada detalle de la celebración.",
@@ -214,7 +214,7 @@ export const services: Service[] = [
     slug: "baby-shower",
     name: "Baby shower",
     category: "Celebraciones",
-    cover: "/images/BABY SHOWER.jpeg",
+    cover: "https://i.ibb.co/TDXcsJMq/FB-IMG-1795992157892.webp",
     title: { lead: "Capturamos la dulzura de", accent: "tu baby shower." },
     intro: [
       "Un baby shower es un momento especial para celebrar la llegada de un nuevo miembro a la familia. En Pineda Photography nos encargamos de capturar cada sonrisa, emoción y detalle de este día tan especial.",
@@ -251,7 +251,7 @@ export const services: Service[] = [
     slug: "revelacion-genero",
     name: "Revelación de género",
     category: "Celebraciones",
-    cover: "/images/REVELACION.jpeg",
+    cover: "https://i.ibb.co/VcvvT88c/FB-IMG-1795991585487.webp",
     title: { lead: "La sorpresa más", accent: "esperada." },
     intro: [
       "Una revelación de género dura apenas unos segundos, pero las reacciones son irrepetibles. Nos encargamos de que ese momento quede guardado para siempre.",
@@ -284,7 +284,7 @@ export const services: Service[] = [
     slug: "primera-comunion",
     name: "Primera comunión",
     category: "Celebraciones",
-    cover: "/images/COMUNION.jpeg",
+    cover: "https://i.ibb.co/93VjR2n1/PCAlina1.webp",
     title: { lead: "Un día de fe", accent: "para recordar siempre." },
     intro: [
       "La primera comunión es un día muy especial para los niños y sus familias. Capturamos los detalles y los retratos de ese día.",
@@ -317,7 +317,7 @@ export const services: Service[] = [
     slug: "graduaciones",
     name: "Graduaciones",
     category: "Celebraciones",
-    cover: "/images/GRADUACION.jpeg",
+    cover: "https://i.ibb.co/fzFYSr2m/FB-IMG-1795992475916.webp",
     title: { lead: "Inmortaliza tu", accent: "gran logro." },
     intro: [
       "La graduación es un momento único que marca el inicio de una nueva etapa. En Pineda Photography nos aseguramos de capturar cada detalle de este día especial, para que tengas recuerdos inolvidables que reflejen tu esfuerzo y dedicación.",
@@ -357,7 +357,7 @@ export const services: Service[] = [
     slug: "cenas",
     name: "Cenas de graduación",
     category: "Celebraciones",
-    cover: "/images/CENA.jpeg",
+    cover: "https://i.ibb.co/KpkpTBx5/1001914143.webp",
     title: { lead: "Capturamos tu cena de graduación", accent: "con estilo." },
     intro: [
       "En Pineda Photography sabemos que la cena de graduación es un momento de celebración y logro. Nos especializamos en registrar la elegancia y los detalles de esta ocasión tan especial.",
@@ -395,7 +395,7 @@ export const services: Service[] = [
     slug: "fotos-aire-libre",
     name: "Fotos al aire libre",
     category: "Sesiones",
-    cover: "/images/AMBIENTE.jpeg",
+    cover: "https://i.ibb.co/Y4rDCnXM/1001883040-1.webp",
     title: { lead: "Captura la belleza", accent: "natural." },
     intro: [
       "Las sesiones de fotos al aire libre son perfectas para capturar la esencia de la naturaleza y la espontaneidad de cada persona. En Pineda Photography nos especializamos en aprovechar la luz natural y los paisajes más impresionantes para crear imágenes vibrantes y memorables.",
@@ -433,7 +433,7 @@ export const services: Service[] = [
     slug: "fotos-estudio",
     name: "Fotos tipo estudio",
     category: "Sesiones",
-    cover: "/images/ESTUDIO.jpeg",
+    cover: "https://i.ibb.co/rKKM89V8/Est10.webp",
     title: { lead: "Captura profesional", accent: "y elegante." },
     intro: [
       "Las sesiones de fotos en estudio permiten capturar imágenes con una iluminación controlada y fondos personalizados para lograr un estilo profesional y elegante. Son perfectas para retratos, fotografías familiares, sesiones corporativas o artísticas.",
@@ -467,7 +467,7 @@ export const services: Service[] = [
     slug: "sesiones-navidenas",
     name: "Sesiones navideñas",
     category: "Sesiones",
-    cover: "/images/NAVIDAD.jpeg",
+    cover: "https://i.ibb.co/jkDRCrZs/1001914947.webp",
     title: { lead: "La Navidad,", accent: "en fotos para siempre." },
     intro: [
       "Por segundo año, abrimos nuestras sesiones navideñas. Creamos un ambiente festivo para que guardes el recuerdo de esta época con las personas que más quieres.",
@@ -501,7 +501,7 @@ export const services: Service[] = [
     slug: "certamenes-belleza",
     name: "Certámenes de belleza",
     category: "Cobertura de eventos",
-    cover: "/images/REINADO.jpeg",
+    cover: "https://i.ibb.co/HfzMqxpy/FB-IMG-1795991712810.webp",
     title: { lead: "Fotografía para", accent: "certámenes de belleza." },
     intro: [
       "Los certámenes de belleza requieren un enfoque profesional para capturar la elegancia, la confianza y la personalidad de cada candidata.",
@@ -538,7 +538,7 @@ export const services: Service[] = [
     slug: "deportivas",
     name: "Fotos deportivas",
     category: "Cobertura de eventos",
-    cover: "/images/DEPORTE.jpeg",
+    cover: "https://i.ibb.co/Y7KY29TX/FB-IMG-1795991597800.webp",
     title: { lead: "Captura la intensidad", accent: "del momento." },
     intro: [
       "En la fotografía deportiva, cada fracción de segundo cuenta. Nos especializamos en capturar la acción en su máximo esplendor, inmortalizando la velocidad, la emoción y la determinación de cada deportista. Aplica para cualquier área deportiva o artística.",
@@ -575,7 +575,7 @@ export const services: Service[] = [
     slug: "desfiles-eventos-culturales",
     name: "Desfiles y eventos culturales",
     category: "Cobertura de eventos",
-    cover: "/images/DESFILES.jpeg",
+    cover: "https://i.ibb.co/vC4fW3TG/FB-IMG-1795991765393.webp",
     title: { lead: "Documentamos la cultura", accent: "en movimiento." },
     intro: [
       "Cubrimos desfiles, festivales, actividades culturales y eventos institucionales, desde la preparación hasta el último momento.",
@@ -608,7 +608,7 @@ export const services: Service[] = [
     slug: "fotografia-negocios",
     name: "Fotografía para negocios",
     category: "Negocios",
-    cover: "/images/NEGOCIOS.jpeg",
+    cover: "https://i.ibb.co/hRg4MKT0/FB-IMG-1795991678274.webp",
     title: { lead: "Contenido visual", accent: "para tu marca." },
     intro: [
       "Fotografiamos tu negocio, tus productos y a tu equipo en acción, para que tus clientes vean lo que haces y cómo lo haces.",
@@ -640,7 +640,7 @@ export const services: Service[] = [
     slug: "tomas-propiedades",
     name: "Tomas a propiedades",
     category: "Negocios",
-    cover: "/images/PROPIEDAD.jpeg",
+    cover: "https://i.ibb.co/WNSPJhZh/FB-IMG-1795992180540.webp",
     title: { lead: "Fotografía profesional", accent: "para propiedades." },
     intro: [
       "La presentación visual de una propiedad es clave para atraer compradores o inquilinos. En Pineda Photography nos especializamos en capturar espacios con una iluminación óptima, resaltando los mejores ángulos y características de cada propiedad.",
