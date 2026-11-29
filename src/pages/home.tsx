@@ -6,32 +6,18 @@ import LogrosSection from "../components/LogrosSection";
 
 const Home = () => {
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-900">
-      {/* Sección de Video */}
+    <div className="min-h-screen bg-paper text-ink">
+      {/* Portada */}
       <VideoSection />
 
-      {/* Espacio entre secciones */}
-      <div className="h-12"></div>
-
-      {/* Sección "Quiénes Somos" con ID para el scroll */}
       <div id="seccion-siguiente">
         <AboutUs />
       </div>
 
-      {/* Espacio entre secciones */}
-      <div className="h-12"></div>
-
-      {/* Carrusel de Fotografías */}
       <PhotoCarousel />
 
-      <div className="h-12"></div>
-
-      {/* Sección "Clientes con los que hemos trabajado" */}
       <ClientSection />
 
-      <div className="h-12"></div>
-
-      {/* Sección "Logros Audiovisuales" */}
       <LogrosSection />
     </div>
   );

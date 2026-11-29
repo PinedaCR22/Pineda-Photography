@@ -1,133 +1,105 @@
-import SlickSlider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import { Link } from "react-router-dom";
+import { motion } from "motion/react";
+import { FiArrowUpRight } from "react-icons/fi";
+import { servicePath, services, type Service } from "../data/services";
+import SafeImage from "./SafeImage";
 
-// Vite 8 + react-slick (CommonJS): a veces llega el módulo entero en vez del componente
-const Slider = (SlickSlider as unknown as { default?: typeof SlickSlider }).default ?? SlickSlider;
+// Dos filas que se desplazan solas en sentidos opuestos.
+// Cada tarjeta lleva a la página de su servicio.
+const half = Math.ceil(services.length / 2);
+const rows = [services.slice(0, half), services.slice(half)];
 
-interface ArrowProps {
-  className?: string;
-  style?: React.CSSProperties;
-  onClick?: () => void;
-}
-
-function SampleNextArrow(props: ArrowProps) {
-  const { className, style, onClick } = props;
-  return (
-    <div
-      className={className}
-      style={{
-        ...style,
-        backgroundColor: "#D3D3D3",
-        borderRadius: "50%",
-      }}
-      onClick={onClick}
-    />
-  );
-}
-
-function SamplePrevArrow(props: ArrowProps) {
-  const { className, style, onClick } = props;
-  return (
-    <div
-      className={className}
-      style={{
-        ...style,
-        backgroundColor: "#D3D3D3",
-        borderRadius: "50%",
-      }}
-      onClick={onClick}
-    />
-  );
-}
+const ServiceCard = ({ service, index, hidden }: { service: Service; index: number; hidden?: boolean }) => (
+  <Link
+    to={servicePath(service)}
+    // La copia que completa el bucle se oculta a lectores de pantalla y al teclado
+    aria-hidden={hidden || undefined}
+    tabIndex={hidden ? -1 : undefined}
+    className="group/card block w-[240px] shrink-0 sm:w-[280px] lg:w-[320px]"
+  >
+    <div className="relative aspect-[4/5] overflow-hidden bg-line">
+      <SafeImage
+        src={service.cover}
+        alt={service.name}
+        loading="lazy"
+        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover/card:scale-105"
+      />
+      <span className="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper/90 text-lg text-ink opacity-0 transition-opacity duration-300 group-hover/card:opacity-100">
+        <FiArrowUpRight aria-hidden="true" />
+      </span>
+    </div>
+    <div className="mt-3 flex items-baseline gap-3">
+      <span className="text-xs text-muted tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+      <span className="text-lg tracking-tight text-ink">{service.name}</span>
+    </div>
+    <span className="ml-7 text-xs tracking-[0.15em] text-muted uppercase">{service.category}</span>
+  </Link>
+);
 
 const PhotoCarousel = () => {
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 600,
-    autoplay: true,
-    autoplaySpeed: 2000,
-    pauseOnHover: false,
-    pauseOnFocus: false,
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    nextArrow: <SampleNextArrow />, 
-    prevArrow: <SamplePrevArrow />, 
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: { slidesToShow: 3, slidesToScroll: 1 },
-      },
-      {
-        breakpoint: 768,
-        settings: { slidesToShow: 2, slidesToScroll: 1 },
-      },
-    ],
-  };
-
-  const photos = [
-    { id: 1, src: "/images/BODA.jpeg", title: "Bodas" },
-    { id: 2, src: "/images/15 ANNOS.jpeg", title: "15 años" },
-    { id: 3, src: "/images/BABY SHOWER.jpeg", title: "Baby shower" },
-    { id: 4, src: "/images/AMBIENTE.jpeg", title: "Fotos al aire libre" },
-    { id: 5, src: "/images/ESTUDIO.jpeg", title: "Fotos tipo estudio" },
-    { id: 6, src: "/images/DEPORTE.jpeg", title: "Fotos deportivas" },
-    { id: 7, src: "/images/REINADO.jpeg", title: "Certámenes de belleza" },
-    { id: 8, src: "/images/PROPIEDAD.jpeg", title: "Fotografías a propiedades" },
-    { id: 9, src: "/images/CENA.jpeg", title: "Cenas de graduación" },
-    { id: 10, src: "/images/GRADUACION.jpeg", title: "Graduaciones" },
-  ];
-
-  const firstCarouselPhotos = photos.slice(0, 5);
-  const secondCarouselPhotos = photos.slice(5, 10);
-
   return (
-    <div className="bg-gray-50 py-16 px-6">
-      <div className="w-5/6 mx-auto">
-        <p className="text-2xl sm:text-3xl font-semibold text-center mb-6">
-          Parte de nuestros trabajos en fotografía
-        </p>
+    <section aria-labelledby="trabajos" className="overflow-hidden bg-paper pt-12 pb-20 font-body text-ink md:pt-16 md:pb-24">
+      {/* Animación del desplazamiento infinito */}
+      <style>{`
+        @keyframes pp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      `}</style>
 
-        {/* Primer Carrusel */}
-        <Slider {...settings}>
-          {firstCarouselPhotos.map((photo) => (
-            <div key={photo.id} className="p-2">
-              <div className="bg-white rounded-lg shadow-md overflow-hidden">
-                <img
-                  src={photo.src}
-                  alt={photo.title}
-                  className="h-72 w-full object-cover object-top"
-                />
-                <div className="p-4 text-center">
-                  <p className="text-lg font-semibold">{photo.title}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </Slider>
-
-        <div className="my-8" />
-
-        {/* Segundo Carrusel */}
-        <Slider {...settings} rtl={true}>
-          {secondCarouselPhotos.map((photo) => (
-            <div key={photo.id} className="p-2">
-              <div className="bg-white rounded-lg shadow-md overflow-hidden">
-                <img
-                  src={photo.src}
-                  alt={photo.title}
-                  className="h-72 w-full object-cover object-top"
-                />
-                <div className="p-4 text-center">
-                  <p className="text-lg font-semibold">{photo.title}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </Slider>
+      {/* Encabezado */}
+      <div className="mx-auto mb-12 flex max-w-[1440px] flex-wrap items-end justify-between gap-6 px-5 md:mb-16 md:px-10 lg:px-14">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="mb-6 flex items-center gap-4 text-xs tracking-[0.25em] text-muted uppercase">
+            <span>02</span>
+            <span className="h-px w-10 bg-line" aria-hidden="true" />
+            <span>Servicios</span>
+          </p>
+          <h2
+            id="trabajos"
+            className="max-w-2xl text-[clamp(40px,5vw,72px)] leading-[0.95] font-medium tracking-[-0.035em]"
+          >
+            Parte de nuestro <span className="font-display font-normal italic">trabajo.</span>
+          </h2>
+        </motion.div>
+        <Link
+          to="/services"
+          className="flex items-center gap-2 border-b border-ink pb-1 text-[15px] font-medium transition-opacity hover:opacity-70"
+        >
+          Ver todos los servicios
+          <FiArrowUpRight aria-hidden="true" />
+        </Link>
       </div>
-    </div>
+
+      {/* Filas: se pausan al pasar el mouse; con "reducir movimiento" se convierten en scroll manual */}
+      <div className="group flex flex-col gap-10">
+        {rows.map((row, r) => (
+          <div key={r} className="overflow-hidden motion-reduce:overflow-x-auto">
+            <div
+              className={`flex w-max gap-4 [animation:pp-marquee_45s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:[animation:none] md:gap-6 ${
+                r === 1 ? "[animation-direction:reverse]" : ""
+              }`}
+            >
+              {/* La fila se repite dos veces para que el bucle no tenga cortes */}
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex gap-4 pr-4 md:gap-6 md:pr-6">
+                  {row.map((service, i) => (
+                    <ServiceCard
+                      key={service.slug}
+                      service={service}
+                      index={r * half + i}
+                      hidden={copy === 1}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 };
 

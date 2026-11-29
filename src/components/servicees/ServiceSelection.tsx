@@ -1,36 +1,17 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
+import { serviceCategories as serviceCategoryNames, servicePath, services } from "../../data/services";
 
 const ServiceSelection = () => {
   const navigate = useNavigate();
 
-  const serviceCategories = [
-    {
-      title: "Eventos",
-      services: [
-        { name: "Boda", path: "/services/boda" },
-        { name: "15 años", path: "/services/quince-años" },
-        { name: "Cenas", path: "/services/cenas" },
-        { name: "Baby Shower", path: "/services/baby-shower" },
-      ],
-    },
-    {
-      title: "Sesiones",
-      services: [
-        { name: "Fotos al aire libre", path: "/services/fotos-aire-libre" },
-        { name: "Fotos tipo estudio", path: "/services/fotos-estudio" },
-      ],
-    },
-    {
-      title: "Otros",
-      services: [
-        { name: "Graduaciones", path: "/services/graduaciones" },
-        { name: "Deportivas", path: "/services/deportivas" },
-        { name: "Certámenes de belleza", path: "/services/certamenes-belleza" },
-        { name: "Tomas a propiedades", path: "/services/tomas-propiedades" },
-      ],
-    },
-  ];
+  // Las categorías y servicios salen de la lista central (src/data/services.ts)
+  const serviceCategories = serviceCategoryNames.map((title) => ({
+    title,
+    services: services
+      .filter((s) => s.category === title)
+      .map((s) => ({ name: s.name, path: servicePath(s) })),
+  }));
 
   return (
     <div className="relative w-full min-h-screen flex flex-col justify-center items-center pt-16">
@@ -58,7 +39,7 @@ const ServiceSelection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
         >
-          ¡Seleccione su servicio de interés! 
+          ¡Seleccione su servicio de interés!
         </motion.h2>
 
         {/* Categorías */}
