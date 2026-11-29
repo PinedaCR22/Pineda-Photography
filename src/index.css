@@ -56,3 +56,13 @@
   align-items: center;
   justify-content: center;
 }
+
+@theme {
+  --color-paper: #f6f4f0;
+  --color-ink: #161616;
+  --color-muted: #6b665e;
+  --color-line: #e2ded6;
+
+  --font-body: "Inter Tight", system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+}

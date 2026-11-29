@@ -1,0 +1,225 @@
+import { Link, useParams } from "react-router-dom";
+import { motion } from "motion/react";
+import { FaWhatsapp } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
+import SafeImage from "../components/SafeImage";
+import { getService, servicePath, services } from "../data/services";
+
+// Página única para TODOS los servicios.
+// Lee la dirección (/services/boda, /services/cumpleanos, ...) y muestra
+// el servicio correspondiente desde src/data/services.ts.
+
+const reveal = (delay = 0) => ({
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
+
+const Eyebrow = ({ n, label }: { n: string; label: string }) => (
+  <p className="mb-6 flex items-center gap-4 text-xs tracking-[0.25em] text-muted uppercase">
+    <span>{n}</span>
+    <span className="h-px w-10 bg-line" aria-hidden="true" />
+    <span>{label}</span>
+  </p>
+);
+
+const ServicePage = () => {
+  const { slug } = useParams();
+  const service = getService(slug);
+
+  // Dirección que no corresponde a ningún servicio
+  if (!service) {
+    return (
+      <main className="flex min-h-[70vh] flex-col items-start justify-center gap-6 bg-paper px-5 pt-32 font-body text-ink md:px-10 lg:px-14">
+        <h1 className="text-5xl font-medium tracking-tight">
+          Servicio <span className="font-display font-normal italic">no encontrado.</span>
+        </h1>
+        <Link to="/services" className="rounded-full bg-ink px-7 py-4 font-medium text-paper">
+          Ver todos los servicios
+        </Link>
+      </main>
+    );
+  }
+
+  const { name, category, title, intro, includes, packages, note, images } = service;
+  const related = services.filter((s) => s.category === category && s.slug !== service.slug).slice(0, 3);
+
+  return (
+    // key: al pasar de un servicio a otro, las animaciones vuelven a empezar
+    <main key={service.slug} className="bg-paper font-body text-ink">
+      {/* Encabezado */}
+      <section className="mx-auto max-w-[1440px] px-5 pt-32 pb-16 md:px-10 md:pt-40 lg:px-14">
+        <motion.nav {...reveal()} aria-label="Ruta" className="mb-8 text-sm text-muted">
+          <Link to="/services" className="underline-offset-4 hover:text-ink hover:underline">
+            Servicios
+          </Link>
+          <span className="mx-2" aria-hidden="true">
+            /
+          </span>
+          <span>{category}</span>
+          <span className="mx-2" aria-hidden="true">
+            /
+          </span>
+          <span className="text-ink" aria-current="page">
+            {name}
+          </span>
+        </motion.nav>
+
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <motion.h1
+            {...reveal(0.1)}
+            className="text-[clamp(44px,7vw,104px)] leading-[0.92] font-medium tracking-[-0.04em] lg:col-span-7"
+          >
+            {title.lead} <span className="font-display font-normal italic">{title.accent}</span>
+          </motion.h1>
+          <motion.div
+            {...reveal(0.2)}
+            className="flex flex-col gap-4 text-[17px] leading-relaxed text-ink/75 md:text-lg lg:col-span-5"
+          >
+            {intro.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Foto principal */}
+      <motion.div {...reveal(0.1)} className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-14">
+        <SafeImage src={images[0]} alt={name} className="aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
+      </motion.div>
+
+      {/* Qué incluye */}
+      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-14">
+        <motion.div {...reveal()} className="max-w-lg lg:col-span-5 lg:max-w-none">
+          <SafeImage
+            src={images[1]}
+            alt={`${name}: qué incluye`}
+            loading="lazy"
+            className="aspect-[4/5] w-full object-cover"
+          />
+        </motion.div>
+        <motion.div {...reveal(0.1)} className="lg:col-span-6 lg:col-start-7">
+          <Eyebrow n="01" label="El servicio" />
+          <h2 className="text-[clamp(36px,4.5vw,60px)] leading-[0.95] font-medium tracking-[-0.035em]">
+            ¿Qué <span className="font-display font-normal italic">incluye?</span>
+          </h2>
+          <div className="mt-8 flex flex-col gap-5 text-[17px] leading-relaxed text-ink/75 md:text-lg">
+            {includes.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Paquetes */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32 lg:px-14">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-8 md:mb-16">
+            <motion.div {...reveal()}>
+              <Eyebrow n="02" label="Precios" />
+              <h2 className="text-[clamp(36px,4.5vw,60px)] leading-[0.95] font-medium tracking-[-0.035em]">
+                Paquetes <span className="font-display font-normal italic">disponibles.</span>
+              </h2>
+            </motion.div>
+            <motion.div {...reveal(0.1)} className="hidden w-full max-w-sm md:block">
+              <SafeImage
+                src={images[2]}
+                alt={`${name}: paquetes`}
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </motion.div>
+          </div>
+
+          <div
+            // Columnas según la cantidad de paquetes, para que nunca quede una celda vacía
+            className={`grid gap-px border border-line bg-line ${packages.length % 2 === 0 ? "md:grid-cols-2" : ""} ${packages.length === 3 ? "lg:grid-cols-3" : ""}`}
+          >
+            {packages.map((pkg, i) => (
+              <motion.article
+                key={pkg.name}
+                {...reveal(i * 0.1)}
+                className="flex flex-col gap-4 bg-white p-8 md:p-10"
+              >
+                <span className="text-xs tracking-[0.2em] text-muted uppercase">{pkg.name}</span>
+                <p className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-4xl font-medium tracking-tight">{pkg.price}</span>
+                  {pkg.priceNote && <span className="text-sm text-muted">{pkg.priceNote}</span>}
+                </p>
+                <p className="leading-relaxed text-ink/75">{pkg.description}</p>
+              </motion.article>
+            ))}
+          </div>
+
+          {note && (
+            <p className="mt-6 text-sm text-muted">
+              <span className="font-medium text-ink">Nota:</span> {note}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Llamado a reservar */}
+      <section className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-8 px-5 py-24 md:px-10 md:py-32 lg:px-14">
+        <motion.h2
+          {...reveal()}
+          className="max-w-2xl text-[clamp(36px,4.5vw,60px)] leading-[0.95] font-medium tracking-[-0.035em]"
+        >
+          ¿Te interesa este <span className="font-display font-normal italic">servicio?</span>
+        </motion.h2>
+        <motion.div {...reveal(0.1)} className="flex flex-wrap gap-3">
+          <Link
+            to="/contact"
+            className="rounded-full bg-ink px-7 py-4 font-medium text-paper transition hover:bg-ink/80"
+          >
+            Reservar fecha
+          </Link>
+          <a
+            href={`https://wa.me/50685042171?text=${encodeURIComponent(`¡Hola! Me interesa el servicio de ${name}.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 rounded-full border-[1.5px] border-ink px-7 py-4 font-medium transition hover:bg-ink hover:text-paper"
+          >
+            <FaWhatsapp aria-hidden="true" />
+            Consultar por WhatsApp
+          </a>
+        </motion.div>
+      </section>
+
+      {/* Otros servicios de la misma categoría */}
+      {related.length > 0 && (
+        <section className="border-t border-line">
+          <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 lg:px-14">
+            <Eyebrow n="03" label={`Más en ${category}`} />
+            <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((s) => (
+                <li key={s.slug}>
+                  <Link to={servicePath(s)} className="group block">
+                    <div className="aspect-[4/3] overflow-hidden bg-line">
+                      <SafeImage
+                        src={s.cover}
+                        alt={s.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                    <p className="mt-3 flex items-center justify-between text-lg tracking-tight">
+                      {s.name}
+                      <FiArrowUpRight
+                        aria-hidden="true"
+                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+    </main>
+  );
+};
+
+export default ServicePage;
