@@ -2,14 +2,23 @@
 // LISTA CENTRAL DE SERVICIOS
 // Todo lo de cada servicio vive aquí: textos, paquetes, precios y fotos.
 // La página de cada servicio, el selector de /services y el carrusel del
-// inicio leen de esta lista.
+// inicio leen de esta lista. Los servicios están agrupados por categoría.
 //
 // Para AGREGAR un servicio: copia un bloque { ... }, cambia sus datos y listo.
 // La dirección será /services/<slug>.
 // Para cambiar un PRECIO o un TEXTO: búscalo aquí y edítalo.
 // =====================================================================
 
-export type ServiceCategory = "Eventos" | "Sesiones" | "Otros";
+export type ServiceCategory = "Celebraciones" | "Sesiones" | "Cobertura de eventos" | "Negocios";
+
+// Categorías: se muestran en el inicio y como pestañas en /services.
+// "slug" es lo que aparece en la dirección: /services?categoria=<slug>
+export type Category = {
+  slug: string;
+  name: ServiceCategory;
+  description: string;
+  cover: string;
+};
 
 export type ServicePackage = {
   name: string;
@@ -31,13 +40,39 @@ export type Service = {
   images: [string, string, string]; // 1: principal, 2: "qué incluye", 3: "paquetes"
 };
 
-export const serviceCategories: ServiceCategory[] = ["Eventos", "Sesiones", "Otros"];
+export const serviceCategories: Category[] = [
+  {
+    slug: "celebraciones",
+    name: "Celebraciones",
+    description: "Los momentos más importantes de tu vida y la de tu familia.",
+    cover: "https://i.ibb.co/TDKpdfr1/image00004.webp",
+  },
+  {
+    slug: "sesiones",
+    name: "Sesiones",
+    description: "Retratos al aire libre, en estudio y de temporada.",
+    cover: "https://i.ibb.co/N6Hc1Y93/image00001.webp",
+  },
+  {
+    slug: "cobertura",
+    name: "Cobertura de eventos",
+    description: "Certámenes de belleza, deportes, desfiles y eventos culturales.",
+    cover: "https://i.ibb.co/hF0r8Lc5/image00002.webp",
+  },
+  {
+    slug: "negocios",
+    name: "Negocios",
+    description: "Contenido visual para marcas, emprendimientos y propiedades.",
+    cover: "https://i.ibb.co/fdkf4wmw/image00003.webp",
+  },
+];
 
 export const services: Service[] = [
+  // ───────────── Celebraciones ─────────────
   {
     slug: "boda",
     name: "Bodas",
-    category: "Eventos",
+    category: "Celebraciones",
     cover: "/images/BODA.jpeg",
     title: { lead: "Capturamos tu gran día", accent: "con elegancia." },
     intro: [
@@ -72,9 +107,43 @@ export const services: Service[] = [
     images: ["/images/servicios/bo1.jpg", "/images/servicios/bo2.jpg", "/images/servicios/bo3.jpg"],
   },
   {
+    slug: "propuestas-matrimonio",
+    name: "Propuestas de matrimonio",
+    category: "Celebraciones",
+    cover: "/images/producciones/PROPUESTA.jpg",
+    title: { lead: "Capturamos el momento", accent: "del «sí»." },
+    intro: [
+      "Una propuesta de matrimonio sucede en segundos y se recuerda toda la vida. Te ayudamos a planificar cómo fotografiarla para que no se pierda ningún detalle.",
+      "Trabajamos con discreción: tu pareja no se dará cuenta de que estamos ahí hasta el momento indicado.",
+    ],
+    includes: [
+      "Coordinación previa contigo para elegir el lugar, la hora y desde dónde tomaremos las fotos.",
+      "Cobertura del momento de la propuesta y una sesión corta con la pareja justo después.",
+      "Entrega de las fotografías editadas en alta resolución.",
+    ],
+    packages: [
+      {
+        name: "Paquete 1",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+      },
+      {
+        name: "Paquete 2",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+      },
+    ],
+    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
+    images: [
+      "/images/producciones/PROPUESTA.jpg",
+      "/images/servicios/propuesta2.jpg",
+      "/images/servicios/propuesta3.jpg",
+    ],
+  },
+  {
     slug: "quince-años",
     name: "15 años",
-    category: "Eventos",
+    category: "Celebraciones",
     cover: "/images/15 ANNOS.jpeg",
     title: { lead: "Celebra tus 15 años", accent: "con magia." },
     intro: [
@@ -111,7 +180,7 @@ export const services: Service[] = [
   {
     slug: "cumpleanos",
     name: "Cumpleaños",
-    category: "Eventos",
+    category: "Celebraciones",
     cover: "/images/CUMPLEANOS.jpeg",
     title: { lead: "Celebramos", accent: "cada año contigo." },
     intro: [
@@ -142,46 +211,9 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "cenas",
-    name: "Cenas de graduación",
-    category: "Eventos",
-    cover: "/images/CENA.jpeg",
-    title: { lead: "Capturamos tu cena de graduación", accent: "con estilo." },
-    intro: [
-      "En Pineda Photography sabemos que la cena de graduación es un momento de celebración y logro. Nos especializamos en registrar la elegancia y los detalles de esta ocasión tan especial.",
-      "Desde los brindis hasta las conversaciones entre amigos, nos enfocamos en documentar esos instantes auténticos para que perduren en tu memoria.",
-    ],
-    includes: [
-      "Cobertura completa de la cena, desde la llegada de los invitados hasta los brindis.",
-      "Sesiones previas de retrato en el lugar de celebración y opciones de fotografías grupales y detalles decorativos.",
-    ],
-    packages: [
-      {
-        name: "Paquete 1",
-        price: "100,000₡",
-        description:
-          "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución.",
-      },
-      {
-        name: "Paquete 2",
-        price: "180,000₡",
-        description:
-          "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución. Además de 1 hora previa al evento para fotografías individuales y familiares en recepción.",
-      },
-      {
-        name: "Paquete 3",
-        price: "250,000₡",
-        description:
-          "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución. Además de 1 hora previa al evento para fotografías individuales y familiares en recepción. Este paquete también incluye la producción de un vídeo que recopila los mejores momentos a lo largo del evento (40 segundos a 1 minuto).",
-      },
-    ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/ce1.jpg", "/images/servicios/ce2.jpg", "/images/servicios/ce3.jpg"],
-  },
-  {
     slug: "baby-shower",
     name: "Baby shower",
-    category: "Eventos",
+    category: "Celebraciones",
     cover: "/images/BABY SHOWER.jpeg",
     title: { lead: "Capturamos la dulzura de", accent: "tu baby shower." },
     intro: [
@@ -215,6 +247,150 @@ export const services: Service[] = [
     note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
     images: ["/images/servicios/bs1.jpg", "/images/servicios/bs2.jpg", "/images/servicios/bs3.jpg"],
   },
+  {
+    slug: "revelacion-genero",
+    name: "Revelación de género",
+    category: "Celebraciones",
+    cover: "/images/REVELACION.jpeg",
+    title: { lead: "La sorpresa más", accent: "esperada." },
+    intro: [
+      "Una revelación de género dura apenas unos segundos, pero las reacciones son irrepetibles. Nos encargamos de que ese momento quede guardado para siempre.",
+      "Capturamos la sorpresa, las emociones de los futuros papás y la celebración con su familia y amigos.",
+    ],
+    includes: [
+      "Cobertura de la decoración, los invitados y el momento de la revelación desde el mejor ángulo.",
+      "Entrega de las fotografías editadas en alta resolución.",
+    ],
+    packages: [
+      {
+        name: "Paquete 1",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+      },
+      {
+        name: "Paquete 2",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+      },
+    ],
+    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
+    images: [
+      "/images/servicios/revelacion1.jpg",
+      "/images/servicios/revelacion2.jpg",
+      "/images/servicios/revelacion3.jpg",
+    ],
+  },
+  {
+    slug: "primera-comunion",
+    name: "Primera comunión",
+    category: "Celebraciones",
+    cover: "/images/COMUNION.jpeg",
+    title: { lead: "Un día de fe", accent: "para recordar siempre." },
+    intro: [
+      "La primera comunión es un día muy especial para los niños y sus familias. Capturamos los detalles y los retratos de ese día.",
+      "Puedes contratar una sesión individual para tu hijo o hija, o un paquete grupal para todo el grupo.",
+    ],
+    includes: [
+      "Fotografías el día de la celebración: retratos individuales y con la familia.",
+      "Entrega de las fotografías editadas en alta resolución.",
+    ],
+    packages: [
+      {
+        name: "Paquete individual",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+      },
+      {
+        name: "Paquete grupal",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: cantidad de niños, duración y fotos por niño.]",
+      },
+    ],
+    note: "Al inicio del año la demanda es alta. Reserva con anticipación.",
+    images: [
+      "/images/servicios/comunion1.jpg",
+      "/images/servicios/comunion2.jpg",
+      "/images/servicios/comunion3.jpg",
+    ],
+  },
+  {
+    slug: "graduaciones",
+    name: "Graduaciones",
+    category: "Celebraciones",
+    cover: "/images/GRADUACION.jpeg",
+    title: { lead: "Inmortaliza tu", accent: "gran logro." },
+    intro: [
+      "La graduación es un momento único que marca el inicio de una nueva etapa. En Pineda Photography nos aseguramos de capturar cada detalle de este día especial, para que tengas recuerdos inolvidables que reflejen tu esfuerzo y dedicación.",
+      "Ya sea una sesión individual, grupal o cobertura completa de graduación, nuestro enfoque profesional garantiza fotografías llenas de emoción, orgullo y alegría.",
+    ],
+    includes: [
+      "Nuestro servicio de fotografía para graduaciones incluye sesiones individuales o en grupo, cobertura del evento de entrega de diplomas, fotografías espontáneas y retratos formales.",
+      "Además, ofrecemos asesoramiento en poses y locaciones, asegurando imágenes elegantes y profesionales que puedas compartir con orgullo en tus redes sociales y álbumes familiares.",
+    ],
+    packages: [
+      {
+        name: "Paquete individual",
+        price: "25,000₡",
+        priceNote: "cuota mínima",
+        description:
+          "Este paquete aplica para cierta cantidad de estudiantes los cuales estén interesados en tener fotografías de su graduación (5 estudiantes mínimo), esto incluye 5 fotografías de cada uno en distintos momentos de la graduación.",
+      },
+      {
+        name: "Paquete grupal",
+        price: "100,000₡",
+        priceNote: "cuota mínima",
+        description:
+          "Aplica para grupos de mínimo 20 estudiantes, esto incluye 5 fotografías de cada uno en distintos momentos de la graduación.",
+      },
+      {
+        name: "Paquete 3",
+        price: "200,000₡",
+        priceNote: "cuota mínima",
+        description:
+          "Aplica para la cobertura de fotografías de la graduación con varios grupos o secciones, esto incluye 5 fotografías de cada uno en distintos momentos de la graduación, la cuota individual por estudiante es de 5 mil.",
+      },
+    ],
+    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
+    images: ["/images/servicios/gr1.jpg", "/images/servicios/gr2.jpg", "/images/servicios/gr3.jpg"],
+  },
+  {
+    slug: "cenas",
+    name: "Cenas de graduación",
+    category: "Celebraciones",
+    cover: "/images/CENA.jpeg",
+    title: { lead: "Capturamos tu cena de graduación", accent: "con estilo." },
+    intro: [
+      "En Pineda Photography sabemos que la cena de graduación es un momento de celebración y logro. Nos especializamos en registrar la elegancia y los detalles de esta ocasión tan especial.",
+      "Desde los brindis hasta las conversaciones entre amigos, nos enfocamos en documentar esos instantes auténticos para que perduren en tu memoria.",
+    ],
+    includes: [
+      "Cobertura completa de la cena, desde la llegada de los invitados hasta los brindis.",
+      "Sesiones previas de retrato en el lugar de celebración y opciones de fotografías grupales y detalles decorativos.",
+    ],
+    packages: [
+      {
+        name: "Paquete 1",
+        price: "100,000₡",
+        description:
+          "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución.",
+      },
+      {
+        name: "Paquete 2",
+        price: "180,000₡",
+        description:
+          "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución. Además de 1 hora previa al evento para fotografías individuales y familiares en recepción.",
+      },
+      {
+        name: "Paquete 3",
+        price: "250,000₡",
+        description:
+          "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución. Además de 1 hora previa al evento para fotografías individuales y familiares en recepción. Este paquete también incluye la producción de un vídeo que recopila los mejores momentos a lo largo del evento (40 segundos a 1 minuto).",
+      },
+    ],
+    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
+    images: ["/images/servicios/ce1.jpg", "/images/servicios/ce2.jpg", "/images/servicios/ce3.jpg"],
+  },
+  // ───────────── Sesiones ─────────────
   {
     slug: "fotos-aire-libre",
     name: "Fotos al aire libre",
@@ -320,87 +496,11 @@ export const services: Service[] = [
       "/images/servicios/navidad3.jpg",
     ],
   },
-  {
-    slug: "graduaciones",
-    name: "Graduaciones",
-    category: "Otros",
-    cover: "/images/GRADUACION.jpeg",
-    title: { lead: "Inmortaliza tu", accent: "gran logro." },
-    intro: [
-      "La graduación es un momento único que marca el inicio de una nueva etapa. En Pineda Photography nos aseguramos de capturar cada detalle de este día especial, para que tengas recuerdos inolvidables que reflejen tu esfuerzo y dedicación.",
-      "Ya sea una sesión individual, grupal o cobertura completa de graduación, nuestro enfoque profesional garantiza fotografías llenas de emoción, orgullo y alegría.",
-    ],
-    includes: [
-      "Nuestro servicio de fotografía para graduaciones incluye sesiones individuales o en grupo, cobertura del evento de entrega de diplomas, fotografías espontáneas y retratos formales.",
-      "Además, ofrecemos asesoramiento en poses y locaciones, asegurando imágenes elegantes y profesionales que puedas compartir con orgullo en tus redes sociales y álbumes familiares.",
-    ],
-    packages: [
-      {
-        name: "Paquete individual",
-        price: "25,000₡",
-        priceNote: "cuota mínima",
-        description:
-          "Este paquete aplica para cierta cantidad de estudiantes los cuales estén interesados en tener fotografías de su graduación (5 estudiantes mínimo), esto incluye 5 fotografías de cada uno en distintos momentos de la graduación.",
-      },
-      {
-        name: "Paquete grupal",
-        price: "100,000₡",
-        priceNote: "cuota mínima",
-        description:
-          "Aplica para grupos de mínimo 20 estudiantes, esto incluye 5 fotografías de cada uno en distintos momentos de la graduación.",
-      },
-      {
-        name: "Paquete 3",
-        price: "200,000₡",
-        priceNote: "cuota mínima",
-        description:
-          "Aplica para la cobertura de fotografías de la graduación con varios grupos o secciones, esto incluye 5 fotografías de cada uno en distintos momentos de la graduación, la cuota individual por estudiante es de 5 mil.",
-      },
-    ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/gr1.jpg", "/images/servicios/gr2.jpg", "/images/servicios/gr3.jpg"],
-  },
-  {
-    slug: "deportivas",
-    name: "Fotos deportivas",
-    category: "Otros",
-    cover: "/images/DEPORTE.jpeg",
-    title: { lead: "Captura la intensidad", accent: "del momento." },
-    intro: [
-      "En la fotografía deportiva, cada fracción de segundo cuenta. Nos especializamos en capturar la acción en su máximo esplendor, inmortalizando la velocidad, la emoción y la determinación de cada deportista. Aplica para cualquier área deportiva o artística.",
-      "Ya sea en un partido, una competencia o un entrenamiento, nuestro equipo está preparado para ofrecer imágenes impactantes con la mejor calidad y definición.",
-    ],
-    includes: [
-      "Nuestro servicio de fotografía deportiva incluye cobertura de eventos completos, capturas en alta velocidad, edición profesional y entrega digital de las imágenes más impactantes de la jornada.",
-      "Además, contamos con opciones de seguimiento personalizado para equipos, atletas individuales o torneos completos.",
-    ],
-    packages: [
-      {
-        name: "Paquete 1, cobertura individual",
-        price: "25,000₡",
-        description:
-          "Incluye la cobertura de fotografías a una persona en eventos de máxima duración de 2 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
-      },
-      {
-        name: "Paquete 2, cobertura grupal",
-        price: "60,000₡",
-        description:
-          "Incluye la cobertura de fotografías a un grupo de atletas, artístas etc.., en evento de máxima duración de 2 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
-      },
-      {
-        name: "Paquete 3",
-        price: "80,000₡",
-        description:
-          "Incluye la cobertura de fotografías completa a un evento deportivo o artístico, en evento de máxima duración de 3 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
-      },
-    ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/dp1.jpg", "/images/servicios/dp2.jpg", "/images/servicios/dp3.jpg"],
-  },
+  // ───────────── Cobertura de eventos ─────────────
   {
     slug: "certamenes-belleza",
     name: "Certámenes de belleza",
-    category: "Otros",
+    category: "Cobertura de eventos",
     cover: "/images/REINADO.jpeg",
     title: { lead: "Fotografía para", accent: "certámenes de belleza." },
     intro: [
@@ -435,9 +535,111 @@ export const services: Service[] = [
     images: ["/images/servicios/be1.jpg", "/images/servicios/be2.jpg", "/images/servicios/be3.jpg"],
   },
   {
+    slug: "deportivas",
+    name: "Fotos deportivas",
+    category: "Cobertura de eventos",
+    cover: "/images/DEPORTE.jpeg",
+    title: { lead: "Captura la intensidad", accent: "del momento." },
+    intro: [
+      "En la fotografía deportiva, cada fracción de segundo cuenta. Nos especializamos en capturar la acción en su máximo esplendor, inmortalizando la velocidad, la emoción y la determinación de cada deportista. Aplica para cualquier área deportiva o artística.",
+      "Ya sea en un partido, una competencia o un entrenamiento, nuestro equipo está preparado para ofrecer imágenes impactantes con la mejor calidad y definición.",
+    ],
+    includes: [
+      "Nuestro servicio de fotografía deportiva incluye cobertura de eventos completos, capturas en alta velocidad, edición profesional y entrega digital de las imágenes más impactantes de la jornada.",
+      "Además, contamos con opciones de seguimiento personalizado para equipos, atletas individuales o torneos completos.",
+    ],
+    packages: [
+      {
+        name: "Paquete 1, cobertura individual",
+        price: "25,000₡",
+        description:
+          "Incluye la cobertura de fotografías a una persona en eventos de máxima duración de 2 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
+      },
+      {
+        name: "Paquete 2, cobertura grupal",
+        price: "60,000₡",
+        description:
+          "Incluye la cobertura de fotografías a un grupo de atletas, artístas etc.., en evento de máxima duración de 2 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
+      },
+      {
+        name: "Paquete 3",
+        price: "80,000₡",
+        description:
+          "Incluye la cobertura de fotografías completa a un evento deportivo o artístico, en evento de máxima duración de 3 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
+      },
+    ],
+    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
+    images: ["/images/servicios/dp1.jpg", "/images/servicios/dp2.jpg", "/images/servicios/dp3.jpg"],
+  },
+  {
+    slug: "desfiles-eventos-culturales",
+    name: "Desfiles y eventos culturales",
+    category: "Cobertura de eventos",
+    cover: "/images/DESFILES.jpeg",
+    title: { lead: "Documentamos la cultura", accent: "en movimiento." },
+    intro: [
+      "Cubrimos desfiles, festivales, actividades culturales y eventos institucionales, desde la preparación hasta el último momento.",
+      "Fotografías pensadas para prensa, redes sociales y el archivo de tu organización.",
+    ],
+    includes: [
+      "Cobertura fotográfica del evento, con la duración que necesites.",
+      "Entrega de las fotografías editadas, listas para publicar.",
+    ],
+    packages: [
+      {
+        name: "Paquete 1",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+      },
+      {
+        name: "Paquete 2",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+      },
+    ],
+    images: [
+      "/images/servicios/desfile1.jpg",
+      "/images/servicios/desfile2.jpg",
+      "/images/servicios/desfile3.jpg",
+    ],
+  },
+  // ───────────── Negocios ─────────────
+  {
+    slug: "fotografia-negocios",
+    name: "Fotografía para negocios",
+    category: "Negocios",
+    cover: "/images/NEGOCIOS.jpeg",
+    title: { lead: "Contenido visual", accent: "para tu marca." },
+    intro: [
+      "Fotografiamos tu negocio, tus productos y a tu equipo en acción, para que tus clientes vean lo que haces y cómo lo haces.",
+      "Ideal para tiendas, restaurantes, spas, emprendimientos y servicios profesionales que necesitan contenido para redes sociales, su sitio web o publicidad.",
+    ],
+    includes: [
+      "Sesión en tu local o lugar de trabajo: espacios, productos y el proceso de tu servicio.",
+      "Entrega de las fotografías editadas, listas para redes sociales y web.",
+    ],
+    packages: [
+      {
+        name: "Paquete 1",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+      },
+      {
+        name: "Paquete 2",
+        price: "[PRECIO]₡",
+        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+      },
+    ],
+    images: [
+      "/images/servicios/negocio1.jpg",
+      "/images/servicios/negocio2.jpg",
+      "/images/servicios/negocio3.jpg",
+    ],
+  },
+  {
     slug: "tomas-propiedades",
     name: "Tomas a propiedades",
-    category: "Otros",
+    category: "Negocios",
     cover: "/images/PROPIEDAD.jpeg",
     title: { lead: "Fotografía profesional", accent: "para propiedades." },
     intro: [
@@ -476,3 +678,7 @@ export const services: Service[] = [
 export const servicePath = (s: Service) => `/services/${s.slug}`;
 
 export const getService = (slug?: string) => services.find((s) => s.slug === slug);
+
+export const getCategoryByName = (name: ServiceCategory) => serviceCategories.find((c) => c.name === name)!;
+
+export const servicesIn = (name: ServiceCategory) => services.filter((s) => s.category === name);

@@ -1,6 +1,6 @@
 import VideoSection from "../components/VideoSection";
 import AboutUs from "../components/AboutUs";
-import PhotoCarousel from "../components/PhotoCarousel";
+import ServiceCategories from "../components/ServiceCategories";
 import ClientSection from "../components/ClientSection";
 import LogrosSection from "../components/LogrosSection";
 
@@ -10,14 +10,18 @@ const Home = () => {
       {/* Portada */}
       <VideoSection />
 
+      {/* "Quiénes somos": el botón "Descubre más" de la portada baja hasta aquí */}
       <div id="seccion-siguiente">
         <AboutUs />
       </div>
 
-      <PhotoCarousel />
+      {/* Servicios: una tarjeta por categoría */}
+      <ServiceCategories />
 
+      {/* Clientes y colaboradores */}
       <ClientSection />
 
+      {/* Reconocimientos */}
       <LogrosSection />
     </div>
   );

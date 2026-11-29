@@ -24,6 +24,10 @@ const clients = [
   { name: "M*U Guanacaste", image: "/images/clients/blue.jpg" },
   { name: "Blue Magic Events", image: "/images/clients/bahia.jpg" },
   { name: "Bahía del Sol", image: "/images/clients/santacruz.jpg" },
+  { name: "Asociación Clínica del dolor y Cuidados Paliativos de Santa Cruz", image: "/images/clients/paliativos.jpeg" },
+  { name: "Miss Universe Puntarenas", image: "public/images/clients/mupuntarenas.jpeg" },
+  { name: "Señorita Nicoya", image: "public/images/clients/Senonicoya.jpeg" },
+  { name: "Futsport 506", image: "public/images/clients/futsport.jpeg" },
 ];
 
 const collaborators = [

@@ -1,3 +1,4 @@
+import type React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { FiArrowUpRight } from "react-icons/fi";
@@ -78,7 +79,9 @@ const PhotoCarousel = () => {
         {rows.map((row, r) => (
           <div key={r} className="overflow-hidden motion-reduce:overflow-x-auto">
             <div
-              className={`flex w-max gap-4 [animation:pp-marquee_45s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:[animation:none] md:gap-6 ${
+              // Duración según la cantidad de tarjetas: así el ritmo es el mismo aunque agregues servicios
+              style={{ "--speed": `${row.length * 5}s` } as React.CSSProperties}
+              className={`flex w-max gap-4 [animation:pp-marquee_var(--speed)_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:[animation:none] md:gap-6 ${
                 r === 1 ? "[animation-direction:reverse]" : ""
               }`}
             >

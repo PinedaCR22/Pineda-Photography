@@ -1,87 +1,134 @@
-import { useNavigate } from "react-router-dom";
-import { motion } from "motion/react";
-import { serviceCategories as serviceCategoryNames, servicePath, services } from "../../data/services";
+import { Link, useSearchParams } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
+import { FiArrowUpRight } from "react-icons/fi";
+import SafeImage from "../SafeImage";
+import { serviceCategories, servicePath, servicesIn } from "../../data/services";
+
+// Página de Servicios: portada + pestañas por categoría + tarjetas.
+// La categoría elegida queda en la dirección (/services?categoria=negocios),
+// así se puede compartir el enlace con la categoría ya abierta.
 
 const ServiceSelection = () => {
-  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const active = serviceCategories.find((c) => c.slug === params.get("categoria")) ?? serviceCategories[0];
+  const list = servicesIn(active.name);
 
-  // Las categorías y servicios salen de la lista central (src/data/services.ts)
-  const serviceCategories = serviceCategoryNames.map((title) => ({
-    title,
-    services: services
-      .filter((s) => s.category === title)
-      .map((s) => ({ name: s.name, path: servicePath(s) })),
-  }));
+  const choose = (slug: string) => setParams({ categoria: slug }, { replace: true, preventScrollReset: true });
 
   return (
-    <div className="relative w-full min-h-screen flex flex-col justify-center items-center pt-16">
-      {/* Fondo desenfocado */}
-      <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: "url('/images/PORTADA.jpg')",
-          filter: "blur(6px)",
-          zIndex: 0,
-        }}
-      ></div>
-
-      {/* Contenedor con animación */}
-      <motion.div
-        className="relative z-10 bg-white bg-opacity-95 p-8 rounded-lg shadow-lg w-11/12 max-w-4xl text-center"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-      >
-        {/* Título principal animado */}
-        <motion.h2
-          className="text-3xl font-bold text-gray-900 mb-8"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-        >
-          ¡Seleccione su servicio de interés!
-        </motion.h2>
-
-        {/* Categorías */}
-        {serviceCategories.map((category, categoryIndex) => (
-          <motion.div
-            key={categoryIndex}
-            className="mb-8"
+    <div className="bg-paper font-body text-ink">
+      {/* Portada con foto (el menú va transparente encima, igual que en Inicio) */}
+      <section className="relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden bg-ink text-white md:min-h-[540px]">
+        <img
+          src="/images/PORTADA.jpg"
+          alt=""
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/30 to-black/80" />
+        <div className="mx-auto w-full max-w-[1440px] px-5 pt-32 pb-12 md:px-10 md:pb-16 lg:px-14">
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: categoryIndex * 0.3, duration: 0.5 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="mb-5 text-xs tracking-[0.25em] text-white/80 uppercase"
           >
-            <h3 className="text-2xl font-semibold text-gray-800 mb-3">
-              {category.title}
-            </h3>
-            <div className="w-32 h-1 bg-yellow-600 mx-auto mb-4"></div>
+            Servicios
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="max-w-4xl text-[clamp(44px,7vw,104px)] leading-[0.92] font-medium tracking-[-0.04em]"
+          >
+            ¿Qué momento <span className="font-display font-normal italic">quieres guardar?</span>
+          </motion.h1>
+        </div>
+      </section>
 
-            <div
-              className={`${
-                category.title === "Sesiones"
-                  ? "flex flex-wrap justify-center gap-4"
-                  : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4"
-              } mb-2`}
-            >
-              {category.services.map((service, serviceIndex) => (
-                <motion.button
-                  key={serviceIndex}
-                  className="bg-yellow-600 text-white text-lg font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-black hover:border-2 hover:border-yellow-400 transition duration-300"
-                  onClick={() => navigate(service.path)}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 + serviceIndex * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.98 }}
+      {/* Pestañas de categoría: en celular, cuadrícula de 2×2 (todas visibles); en pantallas grandes, una fila */}
+      <div className="sticky top-[77px] z-30 border-b border-line bg-paper/95 backdrop-blur">
+        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-14">
+          <div
+            role="tablist"
+            aria-label="Categorías de servicios"
+            className="grid grid-cols-2 gap-x-4 py-2 md:-mb-px md:flex md:gap-10 md:py-0"
+          >
+            {serviceCategories.map((c) => {
+              const selected = c.slug === active.slug;
+              return (
+                <button
+                  key={c.slug}
+                  type="button"
+                  role="tab"
+                  id={`tab-${c.slug}`}
+                  aria-selected={selected}
+                  aria-controls="panel-servicios"
+                  onClick={() => choose(c.slug)}
+                  className={`min-h-11 border-b-2 py-3 text-left text-[15px] transition-colors md:flex md:shrink-0 md:items-baseline md:gap-2 md:py-5 md:text-base md:whitespace-nowrap ${
+                    selected ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"
+                  }`}
                 >
-                  {service.name}
-                </motion.button>
-              ))}
+                  {c.name}
+                  <span className="ml-1.5 text-xs tabular-nums md:ml-0">{servicesIn(c.name).length}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Servicios de la categoría elegida */}
+      <section
+        id="panel-servicios"
+        role="tabpanel"
+        aria-labelledby={`tab-${active.slug}`}
+        className="mx-auto max-w-[1440px] px-5 pt-12 pb-24 md:px-10 md:pt-16 md:pb-32 lg:px-14"
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.slug}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.35 }}
+          >
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-12">
+              <h2 className="text-[clamp(32px,4vw,52px)] leading-[0.95] font-medium tracking-[-0.035em]">
+                {active.name}
+              </h2>
+              <p className="max-w-sm text-[17px] leading-relaxed text-ink/75">{active.description}</p>
             </div>
+
+            <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {list.map((s, i) => (
+                <li key={s.slug}>
+                  <Link to={servicePath(s)} className="group block">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-line">
+                      <SafeImage
+                        src={s.cover}
+                        alt={s.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="mt-4 flex items-start justify-between gap-4">
+                      <div className="flex items-baseline gap-3">
+                        <span className="text-xs text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="text-xl tracking-tight">{s.name}</span>
+                      </div>
+                      <FiArrowUpRight
+                        aria-hidden="true"
+                        className="mt-1 shrink-0 text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </div>
+                    <p className="mt-2 ml-8 line-clamp-2 text-[15px] leading-relaxed text-ink/70">{s.intro[0]}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </motion.div>
-        ))}
-      </motion.div>
+        </AnimatePresence>
+      </section>
     </div>
   );
 };
