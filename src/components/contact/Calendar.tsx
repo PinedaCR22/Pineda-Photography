@@ -1,82 +1,110 @@
-import React, { useState, useEffect } from 'react';
-import DatePicker, {
-  registerLocale,
-  ReactDatePickerCustomHeaderProps
-} from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { format } from 'date-fns';
-import { es } from 'date-fns/locale';
+import { useState } from "react";
+import {
+  addMonths,
+  eachDayOfInterval,
+  endOfMonth,
+  endOfWeek,
+  format,
+  isBefore,
+  isSameDay,
+  isSameMonth,
+  isToday,
+  startOfDay,
+  startOfMonth,
+  startOfWeek,
+} from "date-fns";
+import { es } from "date-fns/locale";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
-// Registrar locale española para que arranque en lunes
-registerLocale('es', es);
+// Calendario propio (ya no usa react-datepicker): semana empieza en lunes,
+// los días pasados quedan bloqueados y al tocar un día queda seleccionado.
 
 export interface CalendarProps {
   selectedDate: Date | null;
-  onDateConfirm: (date: Date | null) => void;
+  onChange: (date: Date) => void;
+  disabled?: boolean;
 }
 
-export const Calendar: React.FC<CalendarProps> = ({
-  selectedDate,
-  onDateConfirm
-}) => {
-  const [tempDate, setTempDate] = useState<Date | null>(selectedDate);
+const WEEK_DAYS = ["L", "K", "M", "J", "V", "S", "D"];
 
-  useEffect(() => {
-    setTempDate(selectedDate);
-  }, [selectedDate]);
+export const Calendar = ({ selectedDate, onChange, disabled = false }: CalendarProps) => {
+  const today = startOfDay(new Date());
+  const [month, setMonth] = useState(() => startOfMonth(selectedDate ?? today));
+
+  const days = eachDayOfInterval({
+    start: startOfWeek(startOfMonth(month), { weekStartsOn: 1 }),
+    end: endOfWeek(endOfMonth(month), { weekStartsOn: 1 }),
+  });
+  const canGoBack = isBefore(startOfMonth(today), month);
+  const title = format(month, "MMMM yyyy", { locale: es });
 
   return (
-    <div className="w-full">
-      <DatePicker
-        inline
-        locale="es"
-        selected={tempDate}
-        onChange={(date: Date | null) => setTempDate(date)}
-        minDate={new Date()}                
-        calendarClassName="bg-white border border-gray-200 rounded-lg shadow-lg w-full p-3"
-        renderCustomHeader={({
-          date,
-          decreaseMonth,
-          increaseMonth
-        }: ReactDatePickerCustomHeaderProps) => (
-          <div className="flex items-center justify-between mb-2 px-1">
-            <button onClick={decreaseMonth} type="button" className="p-1 hover:bg-gray-100 rounded">
-              <FaChevronLeft className="text-gray-800" />
-            </button>
-            <span className="text-base font-semibold text-gray-900 uppercase">
-              {format(date, 'MMMM yyyy', { locale: es })}
-            </span>
-            <button onClick={increaseMonth} type="button" className="p-1 hover:bg-gray-100 rounded">
-              <FaChevronRight className="text-gray-800" />
-            </button>
-          </div>
-        )}
-        weekDayClassName={() =>
-          'w-8 text-xs font-semibold text-gray-600 uppercase text-center'
-        }
-        dayClassName={date => {
-          const isSelected =
-            tempDate && date.toDateString() === tempDate.toDateString();
-          return `
-            w-8 h-8 flex items-center justify-center m-0.5 rounded transition
-            ${isSelected ? 'bg-yellow-600 text-white' : 'hover:bg-yellow-100'}
-          `;
-        }}
-      />
+    <div className={`select-none ${disabled ? "pointer-events-none opacity-35" : ""}`} aria-disabled={disabled}>
+      {/* Mes y flechas */}
+      <div className="mb-4 flex items-center justify-between">
+        <p className="text-lg font-medium capitalize" aria-live="polite">
+          {title}
+        </p>
+        <div className="flex gap-1">
+          <button
+            type="button"
+            onClick={() => setMonth((m) => addMonths(m, -1))}
+            disabled={!canGoBack}
+            aria-label="Mes anterior"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-line"
+          >
+            <FiChevronLeft aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setMonth((m) => addMonths(m, 1))}
+            aria-label="Mes siguiente"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line transition hover:border-ink"
+          >
+            <FiChevronRight aria-hidden="true" />
+          </button>
+        </div>
+      </div>
 
-      <div className="flex justify-end space-x-3 mt-3">
-        <button
-          onClick={() => {
-            setTempDate(null);
-            onDateConfirm(null);
-          }}
-          className="px-3 py-1 bg-gray-200 text-gray-900 rounded hover:bg-gray-300 transition"
-        >
-          Cancelar
-        </button>
-        <button onClick={() => tempDate && onDateConfirm(tempDate)}
-   className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition" >  Seleccionar</button>
+      {/* Días de la semana */}
+      <div className="grid grid-cols-7 text-center text-[11px] tracking-[0.15em] text-muted uppercase">
+        {WEEK_DAYS.map((d) => (
+          <span key={d} className="pb-2">
+            {d}
+          </span>
+        ))}
+      </div>
+
+      {/* Días */}
+      <div className="grid grid-cols-7 gap-1">
+        {days.map((day) => {
+          const outside = !isSameMonth(day, month);
+          const past = isBefore(day, today);
+          const selected = selectedDate ? isSameDay(day, selectedDate) : false;
+          if (outside) return <span key={day.toISOString()} aria-hidden="true" />;
+          return (
+            <button
+              key={day.toISOString()}
+              type="button"
+              disabled={past}
+              onClick={() => onChange(day)}
+              aria-pressed={selected}
+              aria-label={format(day, "EEEE d 'de' MMMM", { locale: es })}
+              className={`relative flex h-10 items-center md:h-11 justify-center rounded-full text-sm transition ${
+                selected
+                  ? "bg-ink font-medium text-paper"
+                  : past
+                    ? "cursor-not-allowed text-ink/25"
+                    : "hover:bg-line"
+              }`}
+            >
+              {format(day, "d")}
+              {isToday(day) && !selected && (
+                <span aria-hidden="true" className="absolute bottom-1.5 h-1 w-1 rounded-full bg-ink" />
+              )}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

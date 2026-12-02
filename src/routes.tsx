@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Home from "./pages/home";
 import Services from "./pages/services";
 
@@ -6,10 +6,6 @@ import Productions from "./pages/productions";
 import Contact from "./pages/contact";
 import Navbar from "./layout/Navbar";
 import Footer from "./layout/Footer";
-import Publicidad from "./components/production/Publicidad";
-import Audiovisual from "./components/production/Audiovisual";
-import Turistico from "./components/production/Turístico";
-import Reels from "./components/production/Reels";
 import ScrollToTop from "./layout/ScrollToTop";
 import ServicePage from "./pages/ServicesPage";
 
@@ -30,11 +26,12 @@ const AppRoutes = () => {
             El contenido de cada uno está en src/data/services.ts */}
         <Route path="/services/:slug" element={<ServicePage />} />
 
-        {/* Rutas de Producciones */}
-        <Route path="/productions/publicidad" element={<Publicidad />} />
-        <Route path="/productions/produccion-audiovisual" element={<Audiovisual />} />
-        <Route path="/productions/turisticos" element={<Turistico />} />
-        <Route path="/productions/reels" element={<Reels />} />
+        {/* Producciones: todo vive en /productions (contenido en src/data/productions.ts).
+            Las direcciones viejas redirigen a la nueva página con el filtro ya puesto. */}
+        <Route path="/productions/publicidad" element={<Navigate to="/productions?tipo=negocios" replace />} />
+        <Route path="/productions/produccion-audiovisual" element={<Navigate to="/productions?tipo=musica-y-cultura" replace />} />
+        <Route path="/productions/turisticos" element={<Navigate to="/productions?tipo=destinos" replace />} />
+        <Route path="/productions/reels" element={<Navigate to="/productions#tiktok" replace />} />
       </Routes>
       <Footer />
     </Router>
