@@ -66,3 +66,27 @@
   --font-body: "Inter Tight", system-ui, sans-serif;
   --font-display: "Instrument Serif", Georgia, serif;
 }
+
+/* En tu archivo global.css o Tailwind */
+.perspective {
+    perspective: 1000px;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  
+  .rotateY-180 {
+    transform: rotateY(180deg);
+  }
+  
+@theme {
+  --color-paper: #f6f4f0;
+  --color-ink: #161616;
+  --color-muted: #6b665e;
+  --color-line: #e2ded6;
+
+  --font-body: "Inter Tight", system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+}

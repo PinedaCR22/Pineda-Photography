@@ -170,7 +170,7 @@ const ServicePage = () => {
         </motion.h2>
         <motion.div {...reveal(0.1)} className="flex flex-wrap gap-3">
           <Link
-            to="/contact"
+            to={`/contact?servicio=${service.slug}`}
             className="rounded-full bg-ink px-7 py-4 font-medium text-paper transition hover:bg-ink/80"
           >
             Reservar fecha
