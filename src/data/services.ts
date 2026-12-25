@@ -23,8 +23,10 @@ export type Category = {
 export type ServicePackage = {
   name: string;
   price: string;
-  priceNote?: string; // texto pequeño junto al precio (ej. "cuota mínima")
-  description: string;
+  priceNote?: string; // texto pequeño junto al precio (ej. "cuota mínima" u "o 150,000₡ con video")
+  items?: string[]; // lo que incluye, en lista (recomendado)
+  description?: string; // o un párrafo, si prefieres texto corrido
+  extras?: { label: string; price: string }[]; // variantes con otro precio (ej. "Con Santa" 35,000₡)
 };
 
 export type Service = {
@@ -37,7 +39,7 @@ export type Service = {
   includes: string[];
   packages: ServicePackage[];
   note?: string;
-  images: [string, string, string]; // 1: principal, 2: "qué incluye", 3: "paquetes"
+  images: [string, string, string]; // 1: principal (horizontal), 2: "qué incluye" (vertical), 3: "paquetes" (vertical). Vacío = "Foto pendiente"
 };
 
 export const serviceCategories: Category[] = [
@@ -76,41 +78,55 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/7NbRDtVL/FB-IMG-1795991700281.webp",
     title: { lead: "Capturamos tu gran día", accent: "con elegancia." },
     intro: [
-      "En Pineda Photography entendemos que tu boda es un evento único e irrepetible. Nos especializamos en capturar la emoción, la alegría y los detalles más significativos de este día especial.",
-      "Desde los preparativos, la ceremonia y la celebración, estamos atentos a cada instante para crear recuerdos inolvidables. Nuestro enfoque es contar la historia de tu boda con imágenes que reflejen el amor, la emoción y la autenticidad del momento.",
+      "Tu boda pasa en un día, pero las fotos se quedan para siempre. Nos enfocamos en las emociones reales, los detalles y las personas que te acompañan.",
     ],
     includes: [
-      "Nuestro servicio de fotografía de bodas incluye sesiones previas, cobertura completa del evento y sesiones post-boda. Nos aseguramos de capturar cada momento clave con una calidad excepcional.",
-      "Además, ofrecemos asesoría previa para planificar cada detalle de la cobertura fotográfica, asegurando que no falte ninguna toma importante. Puedes optar por fotografías en exteriores, interiores o sesiones creativas según tu estilo y preferencia.",
+      "Según el paquete, cubrimos desde la preparación de los novios hasta la recepción, con una sesión aparte para la pareja.",
+      "Recibes todas las fotografías en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "100,000₡",
-        description:
-          "Incluye la cobertura total de la ceremonia y recepción de la boda, entregando la totalidad de fotografías realizadas en alta resolución.",
+        price: "120,000₡",
+        items: [
+          "Ceremonia y recepción.",
+          "Todas las fotografías en alta resolución.",
+        ],
       },
       {
         name: "Paquete 2",
         price: "180,000₡",
-        description:
-          "Incluye la cobertura total de la ceremonia y recepción de la boda, entregando la totalidad de fotografías realizadas en alta resolución. Además de una sesión de 10 fotografías con los esposos y la cobertura completa de la preparación de los novios.",
+        items: [
+          "Preparación de los novios.",
+          "Ceremonia y recepción.",
+          "Sesión de 15 fotos con los esposos.",
+          "Todas las fotografías en alta resolución.",
+        ],
       },
       {
         name: "Paquete 3",
         price: "250,000₡",
-        description:
-          "Incluye la cobertura total de la ceremonia y recepción de la boda, entregando la totalidad de fotografías realizadas en alta resolución. Además de una sesión de 10 fotografías con los esposos y la cobertura completa de la preparación de los novios. Este paquete también incluye un video editado recopilando los mejores momentos de la boda (40 segundos a 1 minuto).",
+        items: [
+          "Preparación de los novios.",
+          "Ceremonia y recepción.",
+          "Sesión de 15 fotos con los esposos.",
+          "Todas las fotografías en alta resolución.",
+          "Video resumen de la boda (aprox. 1 minuto).",
+        ],
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/bo1.jpg", "/images/servicios/bo2.jpg", "/images/servicios/bo3.jpg"],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    images: [
+      "https://i.ibb.co/pv1Bt0ZF/1001943630.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/N6vG0KJP/1001382375.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/01q8LY0/1001796248.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+    ],
   },
   {
     slug: "propuestas-matrimonio",
     name: "Propuestas de matrimonio",
     category: "Celebraciones",
-    cover: "/images/producciones/PROPUESTA.jpg",
+    cover: "https://i.ibb.co/6csdppHK/FB-IMG-1795991726255.webp",
     title: { lead: "Capturamos el momento", accent: "del «sí»." },
     intro: [
       "Una propuesta de matrimonio sucede en segundos y se recuerda toda la vida. Te ayudamos a planificar cómo fotografiarla para que no se pierda ningún detalle.",
@@ -133,11 +149,11 @@ export const services: Service[] = [
         description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
-      "/images/producciones/PROPUESTA.jpg",
-      "/images/servicios/propuesta2.jpg",
-      "/images/servicios/propuesta3.jpg",
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -147,35 +163,52 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/wNmdnxWx/15a-os24.webp",
     title: { lead: "Celebra tus 15 años", accent: "con magia." },
     intro: [
-      "En Pineda Photography capturamos la esencia de este día tan especial. Cada sonrisa, cada emoción y cada momento inolvidable quedará inmortalizado en fotografías llenas de vida.",
-      "Nuestra experiencia nos permite destacar los detalles más hermosos de tu celebración, creando recuerdos únicos que te acompañarán para siempre.",
+      "Una noche que se espera por años. Fotografiamos la fiesta, a la familia y a la quinceañera en sus mejores momentos.",
     ],
     includes: [
-      "Nuestro paquete de fotografía para quince años incluye sesiones previas, cobertura total del evento y edición profesional de imágenes.",
-      "También ofrecemos asesoramiento en poses y locaciones, asegurando que cada toma refleje tu personalidad y el estilo que deseas para tu sesión.",
+      "Cobertura de la fiesta y un espacio para fotos con los invitados. En los paquetes 2 y 3 se suma una sesión individual con la quinceañera.",
+      "Recibes todas las fotografías en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
         price: "80,000₡",
-        description:
-          "Incluye la cobertura total del evento, entregando la totalidad de fotografías realizadas en alta resolución.",
+        items: [
+          "2 horas de cobertura.",
+          "30 minutos de fotos con los invitados.",
+          "Todas las fotografías en alta resolución.",
+        ],
       },
       {
         name: "Paquete 2",
         price: "100,000₡",
-        description:
-          "Incluye la cobertura total del evento, entregando la totalidad de fotografías realizadas en alta resolución. Además de una sesión previa de 15 fotografías a la quinceañera.",
+        items: [
+          "3 horas de cobertura.",
+          "30 minutos de fotos con los invitados.",
+          "Sesión individual con la quinceañera.",
+          "Todas las fotografías en alta resolución.",
+        ],
       },
       {
         name: "Paquete 3",
-        price: "180,000₡",
-        description:
-          "Incluye la cobertura total del evento, entregando la totalidad de fotografías realizadas en alta resolución. Además de una sesión previa de 15 fotografías con pareja. Este paquete también incluye un video editado recopilando los mejores momentos del 15 años (40 segundos a 1 minuto).",
+        price: "120,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "30 minutos de fotos con los invitados.",
+          "Sesión individual con la quinceañera.",
+          "Todas las fotografías en alta resolución.",
+        ],
+        extras: [
+          { label: "Con video resumen (aprox. 1 min)", price: "150,000₡" },
+        ],
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/151.jpg", "/images/servicios/152.jpg", "/images/servicios/153.jpg"],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    images: [
+      "https://i.ibb.co/cXrq4kqr/Ing23.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/yD3HW6c/Fix-Plus-20250709-215556431.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/bjntDdBm/15a-os10.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+    ],
   },
   {
     slug: "cumpleanos",
@@ -203,11 +236,11 @@ export const services: Service[] = [
         description: "[Describe aquí qué incluye: horas de cobertura y cantidad de fotos.]",
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
-      "/images/servicios/cumple1.jpg",
-      "/images/servicios/cumple2.jpg",
-      "/images/servicios/cumple3.jpg",
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -244,8 +277,12 @@ export const services: Service[] = [
           "Incluye la cobertura total del evento, entregando la totalidad de fotografías realizadas en alta resolución. Además de una sesión previa de 15 fotografías con pareja. Este paquete también incluye un video editado recopilando los mejores momentos del baby shower (40 segundos a 1 minuto).",
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/bs1.jpg", "/images/servicios/bs2.jpg", "/images/servicios/bs3.jpg"],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    images: [
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+    ],
   },
   {
     slug: "revelacion-genero",
@@ -273,11 +310,11 @@ export const services: Service[] = [
         description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
-      "/images/servicios/revelacion1.jpg",
-      "/images/servicios/revelacion2.jpg",
-      "/images/servicios/revelacion3.jpg",
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -306,11 +343,11 @@ export const services: Service[] = [
         description: "[Describe aquí qué incluye: cantidad de niños, duración y fotos por niño.]",
       },
     ],
-    note: "Al inicio del año la demanda es alta. Reserva con anticipación.",
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia. A inicio de año la demanda es alta: reserva con anticipación.",
     images: [
-      "/images/servicios/comunion1.jpg",
-      "/images/servicios/comunion2.jpg",
-      "/images/servicios/comunion3.jpg",
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -350,8 +387,12 @@ export const services: Service[] = [
           "Aplica para la cobertura de fotografías de la graduación con varios grupos o secciones, esto incluye 5 fotografías de cada uno en distintos momentos de la graduación, la cuota individual por estudiante es de 5 mil.",
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/gr1.jpg", "/images/servicios/gr2.jpg", "/images/servicios/gr3.jpg"],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    images: [
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+    ],
   },
   {
     slug: "cenas",
@@ -387,8 +428,12 @@ export const services: Service[] = [
           "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución. Además de 1 hora previa al evento para fotografías individuales y familiares en recepción. Este paquete también incluye la producción de un vídeo que recopila los mejores momentos a lo largo del evento (40 segundos a 1 minuto).",
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/ce1.jpg", "/images/servicios/ce2.jpg", "/images/servicios/ce3.jpg"],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    images: [
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+    ],
   },
   // ───────────── Sesiones ─────────────
   {
@@ -398,35 +443,43 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/Y4rDCnXM/1001883040-1.webp",
     title: { lead: "Captura la belleza", accent: "natural." },
     intro: [
-      "Las sesiones de fotos al aire libre son perfectas para capturar la esencia de la naturaleza y la espontaneidad de cada persona. En Pineda Photography nos especializamos en aprovechar la luz natural y los paisajes más impresionantes para crear imágenes vibrantes y memorables.",
-      "Ofrecemos sesiones en bosques, playas, montañas, parques y cualquier entorno natural que resalte la personalidad y el estilo de nuestros clientes.",
+      "Playa, campo, montaña o el lugar que más te guste. Aprovechamos la luz natural para lograr fotos frescas y naturales.",
     ],
     includes: [
-      "Nuestras sesiones de fotos al aire libre incluyen asesoramiento en locaciones, dirección de poses y edición profesional de imágenes. Nos aseguramos de que cada fotografía capture la magia del entorno y la esencia de nuestros clientes.",
-      "Además, ofrecemos sugerencias de horario para obtener la mejor iluminación ya sea natural o artificial mediante equipo profesional.",
+      "Te ayudamos a elegir el lugar y la hora con mejor luz, y te guiamos con las poses durante la sesión.",
+      "Las fotos se entregan editadas y en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "15,000₡",
-        description: "Incluye 1 hora de sesión fotográfica y 15 fotografías editadas en alta resolución.",
+        price: "20,000₡",
+        items: [
+          "1 hora de sesión.",
+          "10 fotografías editadas.",
+        ],
       },
       {
         name: "Paquete 2",
-        price: "25,000₡",
-        description: "Incluye 2 horas de sesión fotográfica y 25 fotografías editadas en alta resolución.",
+        price: "30,000₡",
+        items: [
+          "1 hora de sesión.",
+          "15 fotografías editadas.",
+        ],
       },
       {
         name: "Paquete 3",
-        price: "30,000₡",
-        description: "Incluye 1 hora de sesión fotográfica y 40 fotografías editadas en alta resolución.",
+        price: "40,000₡",
+        items: [
+          "2 horas de sesión.",
+          "25 fotografías editadas.",
+        ],
       },
     ],
-    note: "Estos precios aplican para las ciudades de Santa Cruz o Nicoya. Para otras ubicaciones, se aplica un costo adicional.",
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
-      "/images/servicios/SERVICE1.jpg",
-      "/images/servicios/SERVICE2.jpg",
-      "/images/servicios/SERVICE3.jpg",
+      "https://i.ibb.co/mrxvdB4B/1001267685.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/LDQcFnT6/May14.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/pBLY4dMm/Fio6.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -436,64 +489,107 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/rKKM89V8/Est10.webp",
     title: { lead: "Captura profesional", accent: "y elegante." },
     intro: [
-      "Las sesiones de fotos en estudio permiten capturar imágenes con una iluminación controlada y fondos personalizados para lograr un estilo profesional y elegante. Son perfectas para retratos, fotografías familiares, sesiones corporativas o artísticas.",
-      "En Pineda Photography contamos con equipos de iluminación de alta calidad, fondos personalizados y una dirección detallada para cada sesión.",
+      "Retratos con luz controlada y fondo limpio. Ideal para fotos personales, familiares o profesionales.",
     ],
     includes: [
-      "Nuestro servicio de fotografía en estudio incluye iluminación profesional, fondos personalizados color negro, blanco y vino, el estudio se encuentra en Santa Cruz pero podemos movilizar el equipo si el cliente lo desea.",
-      "También ofrecemos asesoría sobre vestuario y poses, garantizando un resultado natural y estilizado en cada toma.",
+      "Iluminación profesional y fondo blanco o negro, a escoger. El estudio está en Santa Cruz, y también podemos llevar el equipo a otro lugar.",
+      "Te guiamos con las poses para que las fotos se vean naturales.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "20,000₡",
-        description: "Incluye 1 hora de sesión fotográfica y 10 fotografías editadas en alta resolución.",
+        price: "25,000₡",
+        items: [
+          "1 hora de sesión.",
+          "10 fotografías editadas.",
+          "Fondo blanco o negro.",
+        ],
       },
       {
         name: "Paquete 2",
-        price: "25,000₡",
-        description: "Incluye 2 horas de sesión fotográfica y 15 fotografías editadas en alta resolución.",
+        price: "35,000₡",
+        items: [
+          "1 hora de sesión.",
+          "15 fotografías editadas.",
+          "Fondo blanco o negro.",
+        ],
       },
       {
         name: "Paquete 3",
-        price: "35,000₡",
-        description: "Incluye 2 horas de sesión fotográfica y 30 fotografías editadas en alta resolución.",
+        price: "45,000₡",
+        items: [
+          "2 horas de sesión.",
+          "25 fotografías editadas.",
+          "Fondo blanco o negro.",
+        ],
       },
     ],
-    note: "Estos precios aplican en nuestro estudio de Santa Cruz, Guanacaste. Para otras ubicaciones, se aplica un costo adicional.",
-    images: ["/images/servicios/EST3.jpg", "/images/servicios/EST2.jpg", "/images/servicios/EST1.jpg"],
+    note: "Precio en nuestro estudio en Santa Cruz centro. Si la sesión es en otra ubicación, se suma un costo adicional según la distancia.",
+    images: [
+      "https://i.ibb.co/k288M568/Maria6.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/LDVhphpb/1001762788.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/C3c36gKq/image4-28.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+    ],
   },
   {
     slug: "sesiones-navidenas",
     name: "Sesiones navideñas",
     category: "Sesiones",
-    cover: "https://i.ibb.co/jkDRCrZs/1001914947.webp",
+    cover: "https://i.ibb.co/YB2Kz2D5/Naza18.webp",
     title: { lead: "La Navidad,", accent: "en fotos para siempre." },
     intro: [
-      "Por segundo año, abrimos nuestras sesiones navideñas. Creamos un ambiente festivo para que guardes el recuerdo de esta época con las personas que más quieres.",
-      "Ideales para familias, parejas, niños y también para tus mascotas.",
+      "Fotos con ambiente navideño para familias, parejas, niños y mascotas. Puedes sumar fotos con Santa o con nieve.",
     ],
     includes: [
-      "Sesión fotográfica con ambientación navideña y dirección durante toda la sesión para lograr fotos naturales.",
-      "Entrega de las fotografías editadas en alta resolución, perfectas para tarjetas, regalos o tus redes sociales.",
+      "Ambientación navideña y guía de poses durante toda la sesión.",
+      "Hay tres opciones: la sesión básica, con Santa (algunas de las fotos con él) o con máquina de nieve.",
     ],
     packages: [
       {
-        name: "Sesión individual o pareja",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        name: "Paquete 1",
+        price: "30,000₡",
+        priceNote: "Sesión básica",
+        items: [
+          "1 hora de sesión.",
+          "10 fotografías editadas.",
+        ],
+        extras: [
+          { label: "Con Santa", price: "35,000₡" },
+          { label: "Con máquina de nieve", price: "40,000₡" },
+        ],
       },
       {
-        name: "Sesión familiar",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración, cantidad de personas y de fotos.]",
+        name: "Paquete 2",
+        price: "40,000₡",
+        priceNote: "Sesión básica",
+        items: [
+          "1 hora de sesión.",
+          "15 fotografías editadas.",
+        ],
+        extras: [
+          { label: "Con Santa", price: "45,000₡" },
+          { label: "Con máquina de nieve", price: "50,000₡" },
+        ],
+      },
+      {
+        name: "Paquete 3",
+        price: "50,000₡",
+        priceNote: "Sesión básica",
+        items: [
+          "2 horas de sesión.",
+          "25 fotografías editadas.",
+        ],
+        extras: [
+          { label: "Con Santa", price: "55,000₡" },
+          { label: "Con máquina de nieve", price: "60,000₡" },
+        ],
       },
     ],
-    note: "Cupos limitados durante la temporada navideña. Reserva con anticipación.",
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia. Cupos limitados en temporada navideña.",
     images: [
-      "/images/servicios/navidad1.jpg",
-      "/images/servicios/navidad2.jpg",
-      "/images/servicios/navidad3.jpg",
+      "https://i.ibb.co/jkDRCrZs/1001914947.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/k6h9QGWt/Gen8.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/JwFVfMmp/image5-3.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   // ───────────── Cobertura de eventos ─────────────
@@ -531,8 +627,12 @@ export const services: Service[] = [
           "Incluye la cobertura de fotografías completal certamen más un vídeo resumen con los mejores momentos del evento de máxima duración de 3 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/be1.jpg", "/images/servicios/be2.jpg", "/images/servicios/be3.jpg"],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    images: [
+      "https://i.ibb.co/RTdGv07D/1771909701228.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/3YPJxhB8/1001811952-1.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/qP5HwL3/image2-34.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+    ],
   },
   {
     slug: "deportivas",
@@ -568,8 +668,12 @@ export const services: Service[] = [
           "Incluye la cobertura de fotografías completa a un evento deportivo o artístico, en evento de máxima duración de 3 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/dp1.jpg", "/images/servicios/dp2.jpg", "/images/servicios/dp3.jpg"],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    images: [
+      "https://i.ibb.co/Kz0bxytQ/1001827052.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/rJBHnVf/1001887601-1.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/r8k26dw/1001821736.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+    ],
   },
   {
     slug: "desfiles-eventos-culturales",
@@ -597,10 +701,11 @@ export const services: Service[] = [
         description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
       },
     ],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
-      "/images/servicios/desfile1.jpg",
-      "/images/servicios/desfile2.jpg",
-      "/images/servicios/desfile3.jpg",
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   // ───────────── Negocios ─────────────
@@ -630,10 +735,11 @@ export const services: Service[] = [
         description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
       },
     ],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
-      "/images/servicios/negocio1.jpg",
-      "/images/servicios/negocio2.jpg",
-      "/images/servicios/negocio3.jpg",
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -670,8 +776,12 @@ export const services: Service[] = [
           "Incluye 3 horas de sesión fotográfica con 20 fotografías a la propiedad realizadas con drone y un cortometraje a la propiedad con una duración entre 40 segundos y 2 minutos.",
       },
     ],
-    note: "Desplazamiento incluido en Nicoya y Santa Cruz. Otras ubicaciones con costo adicional.",
-    images: ["/images/servicios/pro1.jpg", "/images/servicios/pro2.jpg", "/images/servicios/pro3.jpg"],
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    images: [
+      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+    ],
   },
 ];
 
