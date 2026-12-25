@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { motion } from "motion/react";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiCheck } from "react-icons/fi";
 import SafeImage from "../components/SafeImage";
 import { getService, servicePath, services } from "../data/services";
 
@@ -90,7 +90,7 @@ const ServicePage = () => {
       </motion.div>
 
       {/* Qué incluye */}
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-14">
+      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 md:px-10 md:py-24 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-14">
         <motion.div {...reveal()} className="max-w-lg lg:col-span-5 lg:max-w-none">
           <SafeImage
             src={images[1]}
@@ -112,56 +112,60 @@ const ServicePage = () => {
         </motion.div>
       </section>
 
-      {/* Paquetes */}
+      {/* Paquetes: a la izquierda título + tercera foto (fija al bajar), a la derecha los paquetes */}
       <section className="bg-white">
-        <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32 lg:px-14">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-8 md:mb-16">
-            <motion.div {...reveal()}>
-              <Eyebrow n="02" label="Precios" />
-              <h2 className="text-[clamp(36px,4.5vw,60px)] leading-[0.95] font-medium tracking-[-0.035em]">
-                Paquetes <span className="font-display font-normal italic">disponibles.</span>
-              </h2>
-            </motion.div>
-            <motion.div {...reveal(0.1)} className="hidden w-full max-w-sm md:block">
-              <SafeImage
-                src={images[2]}
-                alt={`${name}: paquetes`}
-                loading="lazy"
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </motion.div>
-          </div>
+        <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-20 md:px-10 md:py-24 lg:grid-cols-12 lg:gap-16 lg:px-14">
+          <motion.div {...reveal()} className="lg:sticky lg:top-[117px] lg:col-span-4 lg:self-start">
+            <Eyebrow n="02" label="Precios" />
+            <h2 className="text-[clamp(36px,4.5vw,60px)] leading-[0.95] font-medium tracking-[-0.035em]">
+              Paquetes <span className="font-display font-normal italic">disponibles.</span>
+            </h2>
+            <SafeImage
+              src={images[2]}
+              alt={`${name}: paquetes`}
+              loading="lazy"
+              className="mt-8 aspect-[16/10] w-full object-cover lg:aspect-[4/5]"
+            />
+            {note && (
+              <p className="mt-6 text-sm leading-relaxed text-muted">
+                <span className="font-medium text-ink">Nota:</span> {note}
+              </p>
+            )}
+          </motion.div>
 
-          <div
-            // Columnas según la cantidad de paquetes, para que nunca quede una celda vacía
-            className={`grid gap-px border border-line bg-line ${packages.length % 2 === 0 ? "md:grid-cols-2" : ""} ${packages.length === 3 ? "lg:grid-cols-3" : ""}`}
-          >
+          <ol className="border-t border-line lg:col-span-8">
             {packages.map((pkg, i) => (
-              <motion.article
+              <motion.li
                 key={pkg.name}
-                {...reveal(i * 0.1)}
-                className="flex flex-col gap-4 bg-white p-8 md:p-10"
+                {...reveal(i * 0.08)}
+                className="grid gap-5 border-b border-line py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-10"
               >
-                <span className="text-xs tracking-[0.2em] text-muted uppercase">{pkg.name}</span>
-                <p className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-4xl font-medium tracking-tight">{pkg.price}</span>
-                  {pkg.priceNote && <span className="text-sm text-muted">{pkg.priceNote}</span>}
-                </p>
-                <p className="leading-relaxed text-ink/75">{pkg.description}</p>
-              </motion.article>
+                <div>
+                  <span className="text-xs tracking-[0.2em] text-muted uppercase">{pkg.name}</span>
+                  <p className="mt-3 text-4xl font-medium tracking-tight md:text-5xl">{pkg.price}</p>
+                  {pkg.priceNote && <p className="mt-2 text-sm text-muted">{pkg.priceNote}</p>}
+                </div>
+                <div>
+                  {pkg.items && (
+                    <ul className="flex flex-col gap-3">
+                      {pkg.items.map((item) => (
+                        <li key={item} className="flex gap-3 leading-relaxed text-ink/80">
+                          <FiCheck aria-hidden="true" className="mt-1 shrink-0 text-ink" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {pkg.description && <p className="leading-relaxed text-ink/75">{pkg.description}</p>}
+                </div>
+              </motion.li>
             ))}
-          </div>
-
-          {note && (
-            <p className="mt-6 text-sm text-muted">
-              <span className="font-medium text-ink">Nota:</span> {note}
-            </p>
-          )}
+          </ol>
         </div>
       </section>
 
       {/* Llamado a reservar */}
-      <section className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-8 px-5 py-24 md:px-10 md:py-32 lg:px-14">
+      <section className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-8 px-5 py-20 md:px-10 md:py-24 lg:px-14">
         <motion.h2
           {...reveal()}
           className="max-w-2xl text-[clamp(36px,4.5vw,60px)] leading-[0.95] font-medium tracking-[-0.035em]"

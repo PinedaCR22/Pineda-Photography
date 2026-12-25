@@ -2,10 +2,11 @@ import { useState, type ImgHTMLAttributes } from "react";
 
 // Imagen que, si el archivo todavía no existe, muestra un recuadro "Foto pendiente"
 // en lugar del ícono de imagen rota. Útil para servicios nuevos sin fotos aún.
-const SafeImage = ({ className = "", alt = "", ...props }: ImgHTMLAttributes<HTMLImageElement>) => {
+// También muestra el recuadro si la dirección está vacía ("").
+const SafeImage = ({ className = "", alt = "", src, ...props }: ImgHTMLAttributes<HTMLImageElement>) => {
   const [failed, setFailed] = useState(false);
 
-  if (failed) {
+  if (failed || !src) {
     return (
       <div
         role="img"
@@ -20,7 +21,7 @@ const SafeImage = ({ className = "", alt = "", ...props }: ImgHTMLAttributes<HTM
     );
   }
 
-  return <img {...props} alt={alt} className={className} onError={() => setFailed(true)} />;
+  return <img {...props} src={src} alt={alt} className={className} onError={() => setFailed(true)} />;
 };
 
 export default SafeImage;
