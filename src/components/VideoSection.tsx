@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
+import { imgUrl } from "../lib/image";
 
 // ─────────────────────────────────────────────────────────────
 // FOTOS DE LA PORTADA (collage en movimiento)
@@ -89,9 +90,10 @@ const VideoSection = () => {
                       {loop.map((src, i) => (
                         <img
                           key={`${c}-${i}`}
-                          src={src}
+                          src={imgUrl(src, 600)}
                           alt=""
                           loading={i < 3 ? "eager" : "lazy"}
+                          fetchPriority={i < 2 ? "high" : "auto"}
                           decoding="async"
                           className={`w-full rounded-md object-cover ${i % 3 === 1 ? "aspect-[4/5]" : "aspect-[3/4]"}`}
                         />
