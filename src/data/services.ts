@@ -39,6 +39,7 @@ export type Service = {
   includes: string[];
   packages: ServicePackage[];
   note?: string;
+  extraHour?: string; // precio de la hora extra (solo eventos)
   images: [string, string, string]; // 1: principal (horizontal), 2: "qué incluye" (vertical), 3: "paquetes" (vertical). Vacío = "Foto pendiente"
 };
 
@@ -82,43 +83,41 @@ export const services: Service[] = [
     ],
     includes: [
       "Según el paquete, cubrimos desde la preparación de los novios hasta la recepción, con una sesión aparte para la pareja.",
-      "Recibes todas las fotografías en alta resolución.",
+      "Todas las fotografías pasan por edición y se entregan en digital, en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "120,000₡",
-        items: [
-          "Ceremonia y recepción.",
-          "Todas las fotografías en alta resolución.",
-        ],
+        price: "150,000₡",
+        items: ["5 horas de cobertura.", "Ceremonia y recepción.", "Todas las fotos editadas, en digital."],
       },
       {
         name: "Paquete 2",
-        price: "180,000₡",
+        price: "220,000₡",
         items: [
-          "Preparación de los novios.",
-          "Ceremonia y recepción.",
-          "Sesión de 15 fotos con los esposos.",
-          "Todas las fotografías en alta resolución.",
+          "8 horas de cobertura.",
+          "Preparación de los novios, ceremonia y recepción.",
+          "Sesión previa de 15 fotos con los esposos.",
+          "Todas las fotos editadas, en digital.",
         ],
       },
       {
         name: "Paquete 3",
-        price: "250,000₡",
+        price: "300,000₡",
         items: [
-          "Preparación de los novios.",
-          "Ceremonia y recepción.",
-          "Sesión de 15 fotos con los esposos.",
-          "Todas las fotografías en alta resolución.",
+          "8 horas de cobertura.",
+          "Preparación de los novios, ceremonia y recepción.",
+          "Sesión previa de 15 fotos con los esposos.",
+          "Todas las fotos editadas, en digital.",
           "Video resumen de la boda (aprox. 1 minuto).",
         ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    extraHour: "30,000₡",
     images: [
       "https://i.ibb.co/pv1Bt0ZF/1001943630.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "https://i.ibb.co/N6vG0KJP/1001382375.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/Y4NkyDXc/pixelup-1752079559198.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
       "https://i.ibb.co/01q8LY0/1001796248.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
@@ -129,31 +128,40 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/6csdppHK/FB-IMG-1795991726255.webp",
     title: { lead: "Capturamos el momento", accent: "del «sí»." },
     intro: [
-      "Una propuesta de matrimonio sucede en segundos y se recuerda toda la vida. Te ayudamos a planificar cómo fotografiarla para que no se pierda ningún detalle.",
-      "Trabajamos con discreción: tu pareja no se dará cuenta de que estamos ahí hasta el momento indicado.",
+      "Una propuesta sucede en segundos y se recuerda toda la vida. Planeamos contigo dónde y cómo fotografiarla, y nos escondemos hasta el momento indicado.",
     ],
     includes: [
-      "Coordinación previa contigo para elegir el lugar, la hora y desde dónde tomaremos las fotos.",
-      "Cobertura del momento de la propuesta y una sesión corta con la pareja justo después.",
-      "Entrega de las fotografías editadas en alta resolución.",
+      "Coordinamos contigo el lugar, la hora y desde dónde tomaremos las fotos, sin que tu pareja se dé cuenta.",
+      "Después del «sí» hacemos una sesión con los dos para aprovechar la emoción del momento.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        price: "40,000₡",
+        items: [
+          "Coordinación previa del lugar y la hora.",
+          "Fotos del momento de la propuesta.",
+          "Mini sesión de 30 minutos con la pareja.",
+          "15 fotografías editadas, en digital.",
+        ],
       },
       {
         name: "Paquete 2",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        price: "60,000₡",
+        items: [
+          "Coordinación previa del lugar y la hora.",
+          "Fotos del momento de la propuesta.",
+          "Sesión de 1 hora con la pareja.",
+          "30 fotografías editadas de forma digital.",
+        ],
+        extras: [{ label: "Con video del momento", price: "100,000₡" }],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/1YKM7pfP/IMG-7819-01.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/zHrCvq3q/IMG-9372.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/GQWS84m1/1001268742.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -167,43 +175,42 @@ export const services: Service[] = [
     ],
     includes: [
       "Cobertura de la fiesta y un espacio para fotos con los invitados. En los paquetes 2 y 3 se suma una sesión individual con la quinceañera.",
-      "Recibes todas las fotografías en alta resolución.",
+      "Todas las fotografías pasan por edición y se entregan en digital, en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "80,000₡",
-        items: [
-          "2 horas de cobertura.",
-          "30 minutos de fotos con los invitados.",
-          "Todas las fotografías en alta resolución.",
-        ],
-      },
-      {
-        name: "Paquete 2",
         price: "100,000₡",
         items: [
           "3 horas de cobertura.",
           "30 minutos de fotos con los invitados.",
-          "Sesión individual con la quinceañera.",
-          "Todas las fotografías en alta resolución.",
+          "Todas las fotos editadas, en digital.",
+        ],
+      },
+      {
+        name: "Paquete 2",
+        price: "130,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "30 minutos de fotos con los invitados.",
+          "Sesión previa con la quinceañera.",
+          "Todas las fotos editadas, en digital.",
         ],
       },
       {
         name: "Paquete 3",
-        price: "120,000₡",
+        price: "180,000₡",
         items: [
           "4 horas de cobertura.",
           "30 minutos de fotos con los invitados.",
-          "Sesión individual con la quinceañera.",
-          "Todas las fotografías en alta resolución.",
-        ],
-        extras: [
-          { label: "Con video resumen (aprox. 1 min)", price: "150,000₡" },
+          "Sesión previa con la quinceañera.",
+          "Todas las fotos editadas, en digital.",
+          "Video resumen de la fiesta (aprox. 1 minuto).",
         ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    extraHour: "20,000₡",
     images: [
       "https://i.ibb.co/cXrq4kqr/Ing23.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
       "https://i.ibb.co/yD3HW6c/Fix-Plus-20250709-215556431.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
@@ -217,30 +224,44 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/QLY0cKg/FB-IMG-1795992090992.webp",
     title: { lead: "Celebramos", accent: "cada año contigo." },
     intro: [
-      "Un cumpleaños reúne a las personas que más quieres. Nos encargamos de capturar las risas, los abrazos y cada detalle de la celebración.",
-      "Cubrimos cumpleaños de todas las edades: fiestas infantiles, celebraciones familiares y fiestas para adultos.",
+      "Un cumpleaños reúne a las personas que más quieres. Capturamos las risas, los abrazos y cada detalle de la celebración, para cualquier edad.",
     ],
     includes: [
-      "Cobertura fotográfica del evento: decoración, invitados, el momento del pastel y la celebración completa.",
-      "Entrega de las fotografías editadas en alta resolución, listas para compartir e imprimir.",
+      "Decoración, invitados, el momento del pastel y la celebración completa.",
+      "Todas las fotografías pasan por edición y se entregan en digital, en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: horas de cobertura y cantidad de fotos.]",
+        price: "80,000₡",
+        items: ["3 horas de cobertura.", "Todas las fotos editadas, en digital."],
       },
       {
         name: "Paquete 2",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: horas de cobertura y cantidad de fotos.]",
+        price: "100,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "Media hora de sesión de fotos con la persona que cumple años.",
+          "Todas las fotos editadas, en digital.",
+        ],
+      },
+      {
+        name: "Paquete 3",
+        price: "140,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "Media hora de sesión de fotos con la persona que cumple años.",
+          "Todas las fotos editadas, en digital.",
+          "Video resumen del cumpleaños (aprox. 1 minuto).",
+        ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    extraHour: "20,000₡",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/67JDNXkR/1001113924.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/WNfw4c12/image00006.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/tTzkwzKM/1001300030.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -250,38 +271,46 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/TDXcsJMq/FB-IMG-1795992157892.webp",
     title: { lead: "Capturamos la dulzura de", accent: "tu baby shower." },
     intro: [
-      "Un baby shower es un momento especial para celebrar la llegada de un nuevo miembro a la familia. En Pineda Photography nos encargamos de capturar cada sonrisa, emoción y detalle de este día tan especial.",
-      "Desde las decoraciones, los juegos y las interacciones con familiares y amigos, buscamos que cada fotografía refleje el amor y la felicidad del evento.",
+      "Celebramos la llegada de un nuevo integrante a la familia: la decoración, los juegos y la emoción de los futuros papás con sus invitados.",
     ],
     includes: [
-      "Nuestro servicio de fotografía para baby shower incluye cobertura completa del evento, sesiones con los futuros padres, familiares e invitados, así como capturas de la decoración y regalos.",
-      "Además, ofrecemos sesiones previas con los padres, tomas espontáneas durante los juegos y detalles en alta calidad que harán de este evento un recuerdo inolvidable.",
+      "Cobertura de la decoración, los juegos, los regalos y los invitados. Desde el paquete 2 se suma una sesión con los futuros papás.",
+      "Todas las fotografías pasan por edición y se entregan en digital, en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "70,000₡",
-        description:
-          "Incluye la cobertura total del evento, entregando la totalidad de fotografías realizadas en alta resolución.",
+        price: "80,000₡",
+        items: ["3 horas de cobertura.", "Media hora de sesión previa con los futuros papás.", "Todas las fotos editadas, en digital."],
       },
       {
         name: "Paquete 2",
-        price: "90,000₡",
-        description:
-          "Incluye la cobertura total del evento, entregando la totalidad de fotografías realizadas en alta resolución. Además de una sesión previa de 15 fotografías a la pareja.",
+        price: "100,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "Sesión de 15 fotos con los futuros papás en el evento.",
+          "Media hora de sesión previa con los futuros papás.",
+          "Todas las fotos editadas, en digital.",
+        ],
       },
       {
         name: "Paquete 3",
-        price: "170,000₡",
-        description:
-          "Incluye la cobertura total del evento, entregando la totalidad de fotografías realizadas en alta resolución. Además de una sesión previa de 15 fotografías con pareja. Este paquete también incluye un video editado recopilando los mejores momentos del baby shower (40 segundos a 1 minuto).",
+        price: "140,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "Sesión de 15 fotos con los futuros papás en el evento.",
+          "Media hora de sesión previa con los futuros papás.",
+          "Todas las fotos editadas, en digital.",
+          "Video resumen del baby shower (aprox. 1 minuto).",
+        ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    extraHour: "20,000₡",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/k2Mw491x/image00010.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/TBP4LPYz/image00011.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/zWKZPHjZ/image00012.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -296,25 +325,42 @@ export const services: Service[] = [
     ],
     includes: [
       "Cobertura de la decoración, los invitados y el momento de la revelación desde el mejor ángulo.",
-      "Entrega de las fotografías editadas en alta resolución.",
+      "Todas las fotografías pasan por edición y se entregan en digital, en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        price: "80,000₡",
+        items: ["3 horas de cobertura.", "Media hora de sesión previa con los futuros papás.","Todas las fotos editadas, en digital."],
       },
       {
         name: "Paquete 2",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        price: "100,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "Media hora de sesión previa con los futuros papás.",
+          "Sesión de 15 fotos con los futuros papás.",
+          "Todas las fotos editadas, en digital.",
+        ],
+      },
+      {
+        name: "Paquete 3",
+        price: "140,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "Media hora de sesión previa con los futuros papás.",
+          "Sesión de 15 fotos con los futuros papás.",
+          "Todas las fotos editadas, en digital.",
+          "Video resumen de la revelación (aprox. 1 minuto).",
+        ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    extraHour: "20,000₡",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/TDKpdfr1/image00004.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/VcvvT88c/FB-IMG-1795991585487.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/SXBgYsqY/1001826549.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -324,74 +370,93 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/93VjR2n1/PCAlina1.webp",
     title: { lead: "Un día de fe", accent: "para recordar siempre." },
     intro: [
-      "La primera comunión es un día muy especial para los niños y sus familias. Capturamos los detalles y los retratos de ese día.",
-      "Puedes contratar una sesión individual para tu hijo o hija, o un paquete grupal para todo el grupo.",
+      "La primera comunión es un día muy especial para los niños y sus familias. Puedes contratar fotos para tu hijo o hija, para un grupo de familias o para toda la ceremonia.",
     ],
     includes: [
-      "Fotografías el día de la celebración: retratos individuales y con la familia.",
-      "Entrega de las fotografías editadas en alta resolución.",
+      "Retratos individuales y con la familia, y fotos durante la ceremonia según el paquete.",
+      "Todas las fotografías pasan por edición y se entregan en digital, en alta resolución.",
     ],
     packages: [
       {
-        name: "Paquete individual",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        name: "Individual",
+        price: "30,000₡",
+        items: [
+          "Fotos de tu hijo o hija el día de la comunión.",
+          "Retratos individuales y con la familia.",
+          "15 fotografías editadas, en digital.",
+        ],
       },
       {
-        name: "Paquete grupal",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: cantidad de niños, duración y fotos por niño.]",
+        name: "Por grupo",
+        price: "5,000₡",
+        priceNote: "por niño",
+        items: ["5 fotografías editadas de cada niño, en digital.", "Mínimo 6 niños."],
+      },
+      {
+        name: "Ceremonia completa",
+        price: "100,000₡",
+        items: [
+          "3 horas de cobertura.",
+          "Fotos de todos los niños que comulgan durante la ceremonia.",
+          "Todas las fotos editadas, en digital.",
+        ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia. A inicio de año la demanda es alta: reserva con anticipación.",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/PGHhqsvC/1001850574.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/CpLhGb9J/1001850589.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/39Sn6f98/PCAlina3.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
-  {
+    {
     slug: "graduaciones",
     name: "Graduaciones",
     category: "Celebraciones",
     cover: "https://i.ibb.co/fzFYSr2m/FB-IMG-1795992475916.webp",
     title: { lead: "Inmortaliza tu", accent: "gran logro." },
     intro: [
-      "La graduación es un momento único que marca el inicio de una nueva etapa. En Pineda Photography nos aseguramos de capturar cada detalle de este día especial, para que tengas recuerdos inolvidables que reflejen tu esfuerzo y dedicación.",
-      "Ya sea una sesión individual, grupal o cobertura completa de graduación, nuestro enfoque profesional garantiza fotografías llenas de emoción, orgullo y alegría.",
+      "La graduación marca el cierre de una etapa y el inicio de otra. Puedes contratar fotos para tu hijo o hija, para un grupo de estudiantes o para todo el acto de graduación.",
     ],
     includes: [
-      "Nuestro servicio de fotografía para graduaciones incluye sesiones individuales o en grupo, cobertura del evento de entrega de diplomas, fotografías espontáneas y retratos formales.",
-      "Además, ofrecemos asesoramiento en poses y locaciones, asegurando imágenes elegantes y profesionales que puedas compartir con orgullo en tus redes sociales y álbumes familiares.",
+      "Fotos de cada estudiante en los momentos clave: la entrada, la entrega del título y con su familia, según el paquete.",
+      "Todas las fotografías pasan por edición y se entregan en digital, en alta resolución.",
     ],
     packages: [
       {
-        name: "Paquete individual",
-        price: "25,000₡",
-        priceNote: "cuota mínima",
-        description:
-          "Este paquete aplica para cierta cantidad de estudiantes los cuales estén interesados en tener fotografías de su graduación (5 estudiantes mínimo), esto incluye 5 fotografías de cada uno en distintos momentos de la graduación.",
+        name: "Individual",
+        price: "35,000₡",
+        items: [
+          "Fotos del estudiante durante el acto, incluida la entrega del título.",
+          "Retratos individuales y con la familia.",
+          "15 fotografías editadas, en digital.",
+        ],
       },
       {
-        name: "Paquete grupal",
-        price: "100,000₡",
-        priceNote: "cuota mínima",
-        description:
-          "Aplica para grupos de mínimo 20 estudiantes, esto incluye 5 fotografías de cada uno en distintos momentos de la graduación.",
+        name: "Por grupo",
+        price: "5,000₡",
+        priceNote: "por estudiante",
+        items: [
+          "5 fotografías editadas de cada estudiante, en digital: entrada, entrega del título y con su familia.",
+          "Mínimo 7 estudiantes.",
+        ],
       },
       {
-        name: "Paquete 3",
-        price: "200,000₡",
-        priceNote: "cuota mínima",
-        description:
-          "Aplica para la cobertura de fotografías de la graduación con varios grupos o secciones, esto incluye 5 fotografías de cada uno en distintos momentos de la graduación, la cuota individual por estudiante es de 5 mil.",
+        name: "Acto completo",
+        price: "120,000₡",
+        items: [
+          "3 horas de cobertura.",
+          "Fotos de todos los graduandos al recibir su título.",
+          "Fotos generales del acto y de la sección o grupo.",
+          "Todas las fotos editadas, en digital.",
+        ],
       },
     ],
-    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia. En temporada de graduaciones la demanda es alta: reserva con anticipación.",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/cSVK1ZTD/image00001.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/84gVLZmT/image00002.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/35C6GpBD/image4-3.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -401,38 +466,44 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/KpkpTBx5/1001914143.webp",
     title: { lead: "Capturamos tu cena de graduación", accent: "con estilo." },
     intro: [
-      "En Pineda Photography sabemos que la cena de graduación es un momento de celebración y logro. Nos especializamos en registrar la elegancia y los detalles de esta ocasión tan especial.",
-      "Desde los brindis hasta las conversaciones entre amigos, nos enfocamos en documentar esos instantes auténticos para que perduren en tu memoria.",
+      "La cena de graduación es la celebración de todo un año de esfuerzo. Capturamos la elegancia de la noche, los brindis y los momentos con los compañeros.",
     ],
     includes: [
-      "Cobertura completa de la cena, desde la llegada de los invitados hasta los brindis.",
-      "Sesiones previas de retrato en el lugar de celebración y opciones de fotografías grupales y detalles decorativos.",
+      "Cobertura de la cena desde la llegada de los invitados hasta los brindis. Desde el paquete 2 se suma una hora de fotos individuales y familiares.",
+      "Todas las fotografías pasan por edición y se entregan en digital, en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
         price: "100,000₡",
-        description:
-          "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución.",
+        items: ["3 horas de cobertura.", "Todas las fotos editadas, en digital."],
       },
       {
         name: "Paquete 2",
-        price: "180,000₡",
-        description:
-          "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución. Además de 1 hora previa al evento para fotografías individuales y familiares en recepción.",
+        price: "150,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "Incluye 1 hora previa para fotos individuales y familiares en la recepción.",
+          "Todas las fotos editadas, en digital.",
+        ],
       },
       {
         name: "Paquete 3",
-        price: "250,000₡",
-        description:
-          "Incluye la cobertura total del evento de graduación, entregando la totalidad de fotografías realizadas en alta resolución. Además de 1 hora previa al evento para fotografías individuales y familiares en recepción. Este paquete también incluye la producción de un vídeo que recopila los mejores momentos a lo largo del evento (40 segundos a 1 minuto).",
+        price: "200,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "Incluye 1 hora previa para fotos individuales y familiares en la recepción.",
+          "Todas las fotos editadas, en digital.",
+          "Video resumen de la cena (aprox. 1 minuto).",
+        ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    extraHour: "30,000₡",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/7tVr7Sqw/1001927022.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/k2Rg4ZMv/1001914230.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/8gxd78YZ/image00016.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   // ───────────── Sesiones ─────────────
@@ -443,43 +514,34 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/Y4rDCnXM/1001883040-1.webp",
     title: { lead: "Captura la belleza", accent: "natural." },
     intro: [
-      "Playa, campo, montaña o el lugar que más te guste. Aprovechamos la luz natural para lograr fotos frescas y naturales.",
+      "Playa, campo, montaña o el lugar que más te guste. Aprovechamos el entorno para lograr fotos frescas y naturales.",
     ],
     includes: [
-      "Te ayudamos a elegir el lugar y la hora con mejor luz, y te guiamos con las poses durante la sesión.",
+      "Te ayudamos a elegir el lugar y la hora con mejor luz y te guiamos con las poses durante la sesión.",
       "Las fotos se entregan editadas y en alta resolución.",
     ],
     packages: [
       {
         name: "Paquete 1",
         price: "20,000₡",
-        items: [
-          "1 hora de sesión.",
-          "10 fotografías editadas.",
-        ],
+        items: ["1 hora de sesión.", "10 fotografías editadas, en digital."],
       },
       {
         name: "Paquete 2",
         price: "30,000₡",
-        items: [
-          "1 hora de sesión.",
-          "15 fotografías editadas.",
-        ],
+        items: ["1 hora de sesión.", "15 fotografías editadas, en digital."],
       },
       {
         name: "Paquete 3",
         price: "40,000₡",
-        items: [
-          "2 horas de sesión.",
-          "25 fotografías editadas.",
-        ],
+        items: ["2 horas de sesión.", "25 fotografías editadas, en digital."],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
       "https://i.ibb.co/mrxvdB4B/1001267685.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "https://i.ibb.co/LDQcFnT6/May14.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "https://i.ibb.co/pBLY4dMm/Fio6.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/pBLY4dMm/Fio6.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/LDQcFnT6/May14.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -489,42 +551,29 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/rKKM89V8/Est10.webp",
     title: { lead: "Captura profesional", accent: "y elegante." },
     intro: [
-      "Retratos con luz controlada y fondo limpio. Ideal para fotos personales, familiares o profesionales.",
+      "Retratos con luz controlada y fondo limpio. Ideal para fotos personales, familiares o ejecutivas.",
     ],
     includes: [
-      "Iluminación profesional y fondo blanco o negro, a escoger. El estudio está en Santa Cruz, y también podemos llevar el equipo a otro lugar.",
+      "Iluminación profesional y fondo blanco o negro a escoger con capacidad maxima para 5 personas. El estudio está ubicado en Santa Cruz, Guanacaste.",
       "Te guiamos con las poses para que las fotos se vean naturales.",
     ],
     packages: [
       {
         name: "Paquete 1",
         price: "25,000₡",
-        items: [
-          "1 hora de sesión.",
-          "10 fotografías editadas.",
-          "Fondo blanco o negro.",
-        ],
+        items: ["1 hora de sesión.", "10 fotografías editadas, en digital.", "Fondo blanco o negro."],
       },
       {
         name: "Paquete 2",
         price: "35,000₡",
-        items: [
-          "1 hora de sesión.",
-          "15 fotografías editadas.",
-          "Fondo blanco o negro.",
-        ],
+        items: ["1 hora de sesión.", "15 fotografías editadas, en digital.", "Fondo blanco o negro."],
       },
       {
         name: "Paquete 3",
         price: "45,000₡",
-        items: [
-          "2 horas de sesión.",
-          "25 fotografías editadas.",
-          "Fondo blanco o negro.",
-        ],
+        items: ["2 horas de sesión.", "25 fotografías editadas, en digital.", "Fondo blanco o negro."],
       },
     ],
-    note: "Precio en nuestro estudio en Santa Cruz centro. Si la sesión es en otra ubicación, se suma un costo adicional según la distancia.",
     images: [
       "https://i.ibb.co/k288M568/Maria6.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
       "https://i.ibb.co/LDVhphpb/1001762788.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
@@ -549,10 +598,7 @@ export const services: Service[] = [
         name: "Paquete 1",
         price: "30,000₡",
         priceNote: "Sesión básica",
-        items: [
-          "1 hora de sesión.",
-          "10 fotografías editadas.",
-        ],
+        items: ["1 hora de sesión.", "10 fotografías editadas, en digital."],
         extras: [
           { label: "Con Santa", price: "35,000₡" },
           { label: "Con máquina de nieve", price: "40,000₡" },
@@ -562,10 +608,7 @@ export const services: Service[] = [
         name: "Paquete 2",
         price: "40,000₡",
         priceNote: "Sesión básica",
-        items: [
-          "1 hora de sesión.",
-          "15 fotografías editadas.",
-        ],
+        items: ["1 hora de sesión.", "15 fotografías editadas, en digital."],
         extras: [
           { label: "Con Santa", price: "45,000₡" },
           { label: "Con máquina de nieve", price: "50,000₡" },
@@ -575,17 +618,13 @@ export const services: Service[] = [
         name: "Paquete 3",
         price: "50,000₡",
         priceNote: "Sesión básica",
-        items: [
-          "2 horas de sesión.",
-          "25 fotografías editadas.",
-        ],
+        items: ["2 horas de sesión.", "25 fotografías editadas, en digital."],
         extras: [
           { label: "Con Santa", price: "55,000₡" },
           { label: "Con máquina de nieve", price: "60,000₡" },
         ],
       },
     ],
-    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia. Cupos limitados en temporada navideña.",
     images: [
       "https://i.ibb.co/jkDRCrZs/1001914947.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
       "https://i.ibb.co/k6h9QGWt/Gen8.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
@@ -600,38 +639,50 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/HfzMqxpy/FB-IMG-1795991712810.webp",
     title: { lead: "Fotografía para", accent: "certámenes de belleza." },
     intro: [
-      "Los certámenes de belleza requieren un enfoque profesional para capturar la elegancia, la confianza y la personalidad de cada candidata.",
-      "Contamos con experiencia en la cobertura de desfiles, sesiones previas y fotografía de gala, asegurando imágenes que reflejen profesionalismo y distinción.",
+      "Trabajamos con organizaciones de certámenes como fotógrafo oficial: desde las sesiones previas de las candidatas hasta la gala final.",
     ],
     includes: [
-      "Nuestro servicio incluye fotografías de modelaje, retratos individuales, sesiones en estudio o exteriores y cobertura completa del certamen.",
-      "Ofrecemos edición profesional para garantizar imágenes listas para redes sociales, portafolios o material publicitario.",
+      "Sesiones previas con todas las candidatas y cobertura de la gala, según el paquete.",
+      "Fotos editadas y listas para redes sociales, prensa y material del certamen.",
     ],
     packages: [
       {
-        name: "Paquete individual",
-        price: "25,000₡",
-        description:
-          "Incluye la cobertura de fotografías a una candidata en eventos de máxima duración de 2 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
+        name: "Gala final",
+        price: "120,000₡",
+        items: [
+          "4 horas de cobertura.",
+          "Fotos de todas las candidatas durante la gala.",
+          "Entrega a la organización.",
+          "Todas las fotos editadas, en digital.",
+        ],
       },
       {
-        name: "Paquete 2",
-        price: "100,000₡",
-        description:
-          "Incluye la cobertura de fotografías completal certamen, en evento de máxima duración de 3 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
+        name: "Fotógrafo oficial",
+        price: "250,000₡",
+        items: [
+          "3 sesiones previas (por ejemplo: traje de baño, típico o vaquero y casual).",
+          "Hasta 3 horas por sesión.",
+          "Fotos oficiales individuales de cada candidata.",
+          "Todas las fotos editadas, en digital.",
+        ],
       },
       {
-        name: "Paquete 3",
-        price: "150,000₡",
-        description:
-          "Incluye la cobertura de fotografías completal certamen más un vídeo resumen con los mejores momentos del evento de máxima duración de 3 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
+        name: "Fotógrafo oficial completo",
+        price: "350,000₡",
+        items: [
+          "Las 3 sesiones previas del paquete anterior.",
+          "Cobertura de la gala final (4 horas).",
+          "Todas las fotos editadas, en digital.",
+        ],
+        extras: [{ label: "Con video resumen de la gala", price: "410,000₡" }],
       },
     ],
-    note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    note: "Precios para certámenes de hasta 15 candidatas; para más candidatas o sesiones adicionales, se cotiza aparte. Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    extraHour: "20,000₡",
     images: [
       "https://i.ibb.co/RTdGv07D/1771909701228.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "https://i.ibb.co/3YPJxhB8/1001811952-1.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "https://i.ibb.co/qP5HwL3/image2-34.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/qP5HwL3/image2-34.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/3YPJxhB8/1001811952-1.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -641,38 +692,58 @@ export const services: Service[] = [
     cover: "https://i.ibb.co/Y7KY29TX/FB-IMG-1795991597800.webp",
     title: { lead: "Captura la intensidad", accent: "del momento." },
     intro: [
-      "En la fotografía deportiva, cada fracción de segundo cuenta. Nos especializamos en capturar la acción en su máximo esplendor, inmortalizando la velocidad, la emoción y la determinación de cada deportista. Aplica para cualquier área deportiva o artística.",
-      "Ya sea en un partido, una competencia o un entrenamiento, nuestro equipo está preparado para ofrecer imágenes impactantes con la mejor calidad y definición.",
+      "En el deporte cada fracción de segundo cuenta. Capturamos la velocidad, la emoción y la entrega de cada atleta, en cualquier disciplina deportiva o artística.",
     ],
     includes: [
-      "Nuestro servicio de fotografía deportiva incluye cobertura de eventos completos, capturas en alta velocidad, edición profesional y entrega digital de las imágenes más impactantes de la jornada.",
-      "Además, contamos con opciones de seguimiento personalizado para equipos, atletas individuales o torneos completos.",
+      "Cobertura de partidos, competencias, torneos y presentaciones.",
+      "Fotos editadas, listas para compartir en redes.",
     ],
     packages: [
       {
-        name: "Paquete 1, cobertura individual",
-        price: "25,000₡",
-        description:
-          "Incluye la cobertura de fotografías a una persona en eventos de máxima duración de 2 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
+        name: "Individual",
+        price: "35,000₡",
+        items: [
+          "Hasta 2 horas de cobertura.",
+          "Un atleta o artista.",
+          "Todas las fotos editadas, en digital.",
+        ],
       },
       {
-        name: "Paquete 2, cobertura grupal",
-        price: "60,000₡",
-        description:
-          "Incluye la cobertura de fotografías a un grupo de atletas, artístas etc.., en evento de máxima duración de 2 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
+        name: "Por jugador",
+        price: "5,000₡",
+        priceNote: "por jugador",
+        items: [
+          "Cobertura de un partido o presentación (hasta 2 horas).",
+          "Fotos en acción de cada jugador.",
+          "Mínimo 7 jugadores.",
+          "Todas las fotos editadas, en digital.",
+        ],
       },
       {
-        name: "Paquete 3",
-        price: "80,000₡",
-        description:
-          "Incluye la cobertura de fotografías completa a un evento deportivo o artístico, en evento de máxima duración de 3 horas, la totalidad de fotografías realizadas son entregadas al cliente.",
+        name: "Equipo o grupo",
+        price: "70,000₡",
+        items: [
+          "Hasta 2 horas de cobertura.",
+          "Un equipo o grupo completo.",
+          "Todas las fotos editadas, en digital.",
+        ],
+      },
+      {
+        name: "Evento completo",
+        price: "100,000₡",
+        items: [
+          "Hasta 3 horas de cobertura.",
+          "Torneo, competencia o festival artístico.",
+          "Todas las fotos editadas, en digital.",
+        ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    extraHour: "20,000₡",
     images: [
       "https://i.ibb.co/Kz0bxytQ/1001827052.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "https://i.ibb.co/rJBHnVf/1001887601-1.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "https://i.ibb.co/r8k26dw/1001821736.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/r8k26dw/1001821736.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/p5d7VVZ/1001821472.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
@@ -686,26 +757,32 @@ export const services: Service[] = [
       "Fotografías pensadas para prensa, redes sociales y el archivo de tu organización.",
     ],
     includes: [
-      "Cobertura fotográfica del evento, con la duración que necesites.",
-      "Entrega de las fotografías editadas, listas para publicar.",
+      "Cobertura del evento con la duración que elijas: 2, 3 o 4 horas.",
+      "Fotos editadas, listas para prensa, redes sociales y el archivo de tu organización.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        price: "60,000₡",
+        items: ["2 horas de cobertura.", "Todas las fotos editadas, en digital."],
       },
       {
         name: "Paquete 2",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        price: "85,000₡",
+        items: ["3 horas de cobertura.", "Todas las fotos editadas, en digital."],
+      },
+      {
+        name: "Paquete 3",
+        price: "110,000₡",
+        items: ["4 horas de cobertura.", "Todas las fotos editadas, en digital."],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
+    extraHour: "30,000₡",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/Vc6b6wpX/IMG-8681-01.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/fYhjyR7n/1001758840.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/27kzBvmG/IMG-9552-01.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   // ───────────── Negocios ─────────────
@@ -717,72 +794,97 @@ export const services: Service[] = [
     title: { lead: "Contenido visual", accent: "para tu marca." },
     intro: [
       "Fotografiamos tu negocio, tus productos y a tu equipo en acción, para que tus clientes vean lo que haces y cómo lo haces.",
-      "Ideal para tiendas, restaurantes, spas, emprendimientos y servicios profesionales que necesitan contenido para redes sociales, su sitio web o publicidad.",
+      "Ideal para tiendas, restaurantes, emprendimientos y servicios profesionales que necesitan contenido para redes sociales, su sitio web o publicidad.",
     ],
     includes: [
-      "Sesión en tu local o lugar de trabajo: espacios, productos y el proceso de tu servicio.",
-      "Entrega de las fotografías editadas, listas para redes sociales y web.",
+      "Sesión en tu local: espacios, productos, tu equipo y el proceso de tu servicio.",
+      "Fotos y videos editados, listos para redes sociales, web y publicidad.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        price: "30,000₡",
+        items: ["1 hora de sesión.", "10 fotografías editadas, en digital."],
       },
       {
         name: "Paquete 2",
-        price: "[PRECIO]₡",
-        description: "[Describe aquí qué incluye: duración y cantidad de fotos.]",
+        price: "60,000₡",
+        items: [
+          "2 horas de sesión.",
+          "15 fotografías editadas, en digital.",
+          "1 video corto para redes (hasta 30 segundos y ta ayudamos con el guión).",
+        ],
+      },
+      {
+        name: "Paquete 3",
+        price: "100,000₡",
+        items: [
+          "3 horas de sesión.",
+          "25 fotografías editadas, en digital.",
+          "2 videos cortos para redes (30 a 60 segundos y te ayudamos con el guión)."
+        ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/jksj4hML/IMG-6910.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/NdRdVQ6c/IMG-9687.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/4wDkFbgQ/image00001-1.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
   {
     slug: "tomas-propiedades",
     name: "Tomas a propiedades",
     category: "Negocios",
-    cover: "https://i.ibb.co/WNSPJhZh/FB-IMG-1795992180540.webp",
+    cover: "https://i.ibb.co/svTrJP4X/image00020.webp",
     title: { lead: "Fotografía profesional", accent: "para propiedades." },
     intro: [
-      "La presentación visual de una propiedad es clave para atraer compradores o inquilinos. En Pineda Photography nos especializamos en capturar espacios con una iluminación óptima, resaltando los mejores ángulos y características de cada propiedad.",
-      "Ya sea para venta, alquiler o promoción turística, ofrecemos tomas de alta calidad que aumentan el valor y atractivo de tu propiedad.",
+      "Una buena presentación visual atrae compradores, inquilinos y huéspedes. Nos especializamos en tomas con drone que muestran la propiedad, su entorno y sus mejores ángulos.",
     ],
     includes: [
-      "Nuestro servicio de fotografía inmobiliaria incluye tanto imágenes como vídeos de alta calidad para interiores y exteriores, fotografía y producciones aéreas con drones y edición profesional para realzar los detalles clave de la propiedad.",
-      "También brindamos asesoría en la preparación del espacio para garantizar resultados óptimos, asegurando una presentación visual atractiva para los clientes potenciales.",
+      "Fotos y video con drone, y fotos con cámara de interiores y exteriores según el paquete.",
+      "Ideal para venta, alquiler, hoteles y alojamientos de Airbnb.",
     ],
     packages: [
       {
         name: "Paquete 1",
-        price: "40,000₡",
-        description:
-          "Incluye 1 hora de sesión fotográfica con 10 fotografías a la propiedad realizadas con drone.",
+        price: "50,000₡",
+        items: ["Hasta 1 hora de sesión.", "10 fotografías con drone, editadas."],
       },
       {
         name: "Paquete 2",
-        price: "80,000₡",
-        description:
-          "Incluye 2 horas de sesión fotográfica con 10 fotografías a la propiedad realizadas con drone y un cortometraje a la propiedad con duración de máximo 40 segundos.",
+        price: "90,000₡",
+        items: [
+          "Hasta 2 horas de sesión.",
+          "15 fotografías (drone y cámara), editadas.",
+          "Video aéreo de la propiedad (30 a 40 segundos).",
+        ],
       },
       {
         name: "Paquete 3",
-        price: "100,000₡",
-        description:
-          "Incluye 3 horas de sesión fotográfica con 20 fotografías a la propiedad realizadas con drone y un cortometraje a la propiedad con una duración entre 40 segundos y 2 minutos.",
+        price: "130,000₡",
+        items: [
+          "Hasta 3 horas de sesión.",
+          "25 fotografías de interiores y exteriores (drone y cámara), editadas.",
+          "Video editado de la propiedad (1 a 2 minutos).",
+        ],
       },
     ],
     note: "Precio válido en Santa Cruz centro. Para otras ubicaciones se suma un costo adicional según la distancia.",
     images: [
-      "", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
-      "", // 2. ¿Qué incluye?: VERTICAL 4:5
-      "", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
+      "https://i.ibb.co/WNSPJhZh/FB-IMG-1795992180540.webp", // 1. Principal: HORIZONTAL (se recorta muy ancho, deja lo importante al centro)
+      "https://i.ibb.co/93zXWfm9/image00017.webp", // 2. ¿Qué incluye?: VERTICAL 4:5
+      "https://i.ibb.co/cSp9RM9Z/image00018.webp", // 3. Paquetes: VERTICAL 4:5 (en celular se ve horizontal, deja lo importante al centro)
     ],
   },
+];
+
+// Condiciones que se muestran en todos los servicios ("Antes de reservar")
+export const bookingTerms: string[] = [
+  "Reservas tu fecha con un adelanto del 50%, el 50% restante se paga al terminar el evento o la sesión.",
+  "Todas las fotos pasan por edición y se entregan en digital, en un plazo de 3 a 7 días hábiles.",
+  "Para cambiar la fecha o cancelar, avisa con al menos 15 días hábiles de anticipación. La nueva fecha se coordina según disponibilidad.",
+  "Todos los precios incluyen IVA.",
 ];
 
 export const servicePath = (s: Service) => `/services/${s.slug}`;
