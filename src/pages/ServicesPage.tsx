@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiArrowUpRight, FiCheck } from "react-icons/fi";
 import SafeImage from "../components/SafeImage";
-import { getService, servicePath, services } from "../data/services";
+import { bookingTerms, getService, servicePath, services } from "../data/services";
 
 // Página única para TODOS los servicios.
 // Lee la dirección (/services/boda, /services/cumpleanos, ...) y muestra
@@ -42,7 +42,7 @@ const ServicePage = () => {
     );
   }
 
-  const { name, category, title, intro, includes, packages, note, images } = service;
+  const { name, category, title, intro, includes, packages, note, extraHour, images } = service;
   const related = services.filter((s) => s.category === category && s.slug !== service.slug).slice(0, 3);
 
   return (
@@ -144,6 +144,20 @@ const ServicePage = () => {
                   <span className="text-xs tracking-[0.2em] text-muted uppercase">{pkg.name}</span>
                   <p className="mt-3 text-4xl font-medium tracking-tight md:text-5xl">{pkg.price}</p>
                   {pkg.priceNote && <p className="mt-2 text-sm text-muted">{pkg.priceNote}</p>}
+                  {pkg.extras && (
+                    // Variantes del mismo paquete con otro precio (ej. "Con Santa")
+                    <ul className="mt-5 max-w-xs">
+                      {pkg.extras.map((x) => (
+                        <li
+                          key={x.label}
+                          className="flex items-baseline justify-between gap-4 border-t border-line py-2.5 text-sm"
+                        >
+                          <span className="text-ink/75">{x.label}</span>
+                          <span className="font-medium whitespace-nowrap">{x.price}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 <div>
                   {pkg.items && (
@@ -161,6 +175,23 @@ const ServicePage = () => {
               </motion.li>
             ))}
           </ol>
+        </div>
+
+        {/* Antes de reservar: condiciones generales (se editan en src/data/services.ts → bookingTerms) */}
+        <div className="mx-auto max-w-[1440px] px-5 pb-20 md:px-10 md:pb-24 lg:px-14">
+          <motion.div {...reveal()} className="rounded-2xl bg-paper p-6 md:p-10">
+            <p className="text-xs tracking-[0.2em] text-muted uppercase">Antes de reservar</p>
+            <ul className="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
+              {[...bookingTerms, ...(extraHour ? [`Cada hora extra de cobertura tiene un costo de ${extraHour}.`] : [])].map(
+                (term) => (
+                  <li key={term} className="flex gap-3 text-[15px] leading-relaxed text-ink/80">
+                    <FiCheck aria-hidden="true" className="mt-1 shrink-0 text-ink" />
+                    <span>{term}</span>
+                  </li>
+                ),
+              )}
+            </ul>
+          </motion.div>
         </div>
       </section>
 
