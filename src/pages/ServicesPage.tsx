@@ -86,7 +86,13 @@ const ServicePage = () => {
 
       {/* Foto principal */}
       <motion.div {...reveal(0.1)} className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-14">
-        <SafeImage src={images[0]} alt={name} className="aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
+        <SafeImage
+          src={images[0]}
+          alt={name}
+          fetchPriority="high"
+          sizes="(min-width: 1440px) 1330px, 100vw"
+          className="aspect-[4/3] w-full object-cover md:aspect-[21/9]"
+        />
       </motion.div>
 
       {/* Qué incluye */}
@@ -96,6 +102,7 @@ const ServicePage = () => {
             src={images[1]}
             alt={`${name}: qué incluye`}
             loading="lazy"
+            sizes="(min-width: 1024px) 40vw, 100vw"
             className="aspect-[4/5] w-full object-cover"
           />
         </motion.div>
@@ -124,6 +131,7 @@ const ServicePage = () => {
               src={images[2]}
               alt={`${name}: paquetes`}
               loading="lazy"
+              sizes="(min-width: 1024px) 33vw, 100vw"
               className="mt-8 aspect-[16/10] w-full object-cover lg:aspect-[4/5]"
             />
             {note && (
@@ -236,6 +244,7 @@ const ServicePage = () => {
                         src={s.cover}
                         alt={s.name}
                         loading="lazy"
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
