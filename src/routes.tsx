@@ -38,9 +38,9 @@ const AppRoutes = () => {
           <Route path="/productions/publicidad" element={<Navigate to="/productions?tipo=negocios" replace />} />
           <Route
             path="/productions/produccion-audiovisual"
-            element={<Navigate to="/productions?tipo=musica-y-cultura" replace />}
+            element={<Navigate to="/productions?tipo=musica-y-folclor" replace />}
           />
-          <Route path="/productions/turisticos" element={<Navigate to="/productions?tipo=destinos" replace />} />
+          <Route path="/productions/turisticos" element={<Navigate to="/productions?tipo=proyectos-propios" replace />} />
           <Route path="/productions/reels" element={<Navigate to="/productions#tiktok" replace />} />
         </Routes>
       </Suspense>
