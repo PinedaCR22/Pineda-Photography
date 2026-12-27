@@ -4,7 +4,7 @@
 // Córrelo cada vez que agregues o cambies fotos en services.ts o en la portada.
 import { readFileSync } from "node:fs";
 
-const files = ["src/data/services.ts", "src/components/VideoSection.tsx"];
+const files = ["src/data/services.ts", "src/data/productions.ts", "src/components/VideoSection.tsx"];
 const urls = [
   ...new Set(files.flatMap((f) => readFileSync(f, "utf8").match(/https:\/\/i\.ibb\.co\/[^"\s]+/g) ?? [])),
 ];
