@@ -45,7 +45,7 @@ const ServiceSelection = () => {
     <div className="bg-paper font-body text-ink">
       {/* Portada con foto (el menú va transparente encima, igual que en Inicio) */}
       <section className="relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden bg-ink text-white md:min-h-[540px]">
-        <img src="/images/PORTADA.jpg" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src="https://i.ibb.co/DfQm5JCV/1001762469.webp" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/30 to-black/80"
