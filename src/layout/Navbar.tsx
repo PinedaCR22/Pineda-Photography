@@ -87,8 +87,9 @@ const Navbar = () => {
           <Link
             to="/"
             onClick={close}
-            className="font-display text-[1.6rem] leading-none whitespace-nowrap italic md:text-[1.75rem]"
+            className="flex items-center gap-2.5 font-display text-[1.6rem] leading-none whitespace-nowrap italic md:gap-3 md:text-[1.75rem]"
           >
+            <img src="/favicon.ico" alt="" width={36} height={36} className="h-8 w-8 shrink-0 md:h-9 md:w-9" />
             Pineda Photography
           </Link>
 

@@ -2,7 +2,7 @@
 // PRODUCCIONES
 // Todo el contenido de /productions vive aquí.
 //
-// - heroPhotos: las fotos del collage en movimiento de la portada.
+// - heroImage: la foto de la portada.
 // - productionTypes: las categorías (botones de filtro).
 // - productions: los trabajos, cada uno con su categoría.
 // - series: la serie Voces de Esperanza (aparece como una categoría, al final).
@@ -27,14 +27,10 @@ export type Production = {
 };
 
 // ─────────────────────────────────────────────────────────────
-// PORTADA: 3 fotos tuyas detrás de cámara (enlaces de ImgBB).
-// Las vacías se ignoran. Sin ninguna, la portada queda con fondo oscuro.
+// PORTADA: una sola foto (enlace de ImgBB), igual que en Servicios.
+// Vacía ("") = la portada queda con fondo oscuro.
 // ─────────────────────────────────────────────────────────────
-export const heroPhotos: string[] = [
-  "", // 1
-  "", // 2
-  "", // 3
-];
+export const heroImage = "https://i.ibb.co/Vpwm3vfh/IMG-0712.webp";
 
 // Las categorías aparecen en este orden en la barra de filtros.
 // Al final van "Voces de Esperanza" y "Todas" (se agregan solas en la página).
@@ -117,7 +113,7 @@ export const productions: Production[] = [
     description:
       "Orgullosamente guanacasteca, Samaria celebra la Anexión del Partido de Nicoya desde la Hacienda El Viejo Wetlands, en Carrillo. Un mensaje lleno de orgullo guanacasteco para el 25 de julio.",
     year: 2026,
-    image: "",
+    image: "https://i.ibb.co/dsZw78P6/image3-15.webp",
     url: "https://www.instagram.com/reel/DbOYRRxha2y/",
   },
   {
@@ -135,7 +131,7 @@ export const productions: Production[] = [
     description:
       "Esta vez nos pusimos frente a cámara. Conversamos con Alexia sobre su preparación, su camino en el certamen y sus sueños rumbo a Miss Universe Costa Rica 2026.",
     year: 2026,
-    image: "",
+    image: "https://i.ibb.co/zTGmpXdJ/image3-7.webp",
     url: "https://www.instagram.com/reel/DYqa0XwsJmG/",
   },
   {
@@ -173,7 +169,7 @@ export const productions: Production[] = [
     description:
       "Folclor en el corazón de la Ciudad Folclórica: Teja y Alfeñique baila «Vengo» de Tierra Nueva en el anfiteatro Carlos Rodríguez Santana.",
     year: 2025,
-    image: "",
+    image: "https://i.ibb.co/RkBkWX4H/IMG-9843-01.webp",
     url: "https://www.instagram.com/reel/DOFek88gv_A/",
   },
   {
@@ -182,7 +178,7 @@ export const productions: Production[] = [
     description:
       "El grupo folclórico Teja y Alfeñique baila «Canta Guanacaste» de Tierra Nueva en el Santuario Nacional Santo Cristo de Esquipulas, uno de los lugares más emblemáticos de Santa Cruz.",
     year: 2025,
-    image: "",
+    image: "https://i.ibb.co/0xtvtCr/IMG-9863-01.webp",
     url: "https://www.instagram.com/reel/DN-2FFqAur9/",
   },
   {
@@ -200,7 +196,7 @@ export const productions: Production[] = [
     description:
       "Una historia de amor entre un nicaragüense y una tica, contada como un cuento de abuelo a nieta. Uno de nuestros primeros trabajos, donde le dimos vida a cada verso de la canción a orillas del Tempisque.",
     year: 2024, // va de último a propósito: es de los primeros trabajos
-    image: "",
+    image: "https://i.ibb.co/QjFn9vgW/DJI-0240-01.webp",
     url: "https://www.instagram.com/reel/C_g9TPQv-FJ/",
   },
 
@@ -211,7 +207,7 @@ export const productions: Production[] = [
     description:
       "Muchos le dicen paraíso; nosotros le decimos hogar. Un video propio para el 25 de julio que recorre las playas, la naturaleza y la cultura de la provincia, porque qué lindo ser tico, pero más lindo ser guanacasteco.",
     year: 2026,
-    image: "",
+    image: "https://i.ibb.co/mV0TjVDx/DJI-0621.webp",
     url: "https://www.instagram.com/reel/DbOA4JURULi/",
   },
   {
@@ -284,7 +280,7 @@ export const series = {
   year: 2026,
   partner: "Asociación Clínica del Dolor y Cuidados Paliativos de Santa Cruz",
   description:
-    "Seis historias reales, seis letras que forman una palabra: HUMANO. Una miniserie producida junto a la Asociación Clínica del Dolor y Cuidados Paliativos de Santa Cruz, que da voz a quienes viven el cáncer de cerca y a quienes los acompañan.",
+    "6 historias reales, 6 letras que forman una palabra: HUMANO. Una miniserie producida junto a la Asociación Clínica del Dolor y Cuidados Paliativos de Santa Cruz, que da voz a quienes viven el cáncer de cerca y a quienes los acompañan.",
   intro: {
     description: "Un adelanto de las historias que tocaron el corazón de Santa Cruz.",
     image: "https://i.ibb.co/pv5tyBBH/image2-12.webp", // portada de la introducción (ImgBB)
@@ -346,23 +342,56 @@ export const series = {
 //   https://www.tiktok.com/@usuario/video/7715627436276206869 → "7715627436276206869"
 // Los videos se cargan solo cuando alguien toca la tarjeta (así la página carga rápido).
 // ─────────────────────────────────────────────────────────────
-export type TikTokVideo = { id: string; title: string };
+export type TikTokVideo = { id: string; title: string; image?: string };
 
 export const tiktok: { user: string; videos: TikTokVideo[] } = {
   user: "pineda_photography_cr",
   videos: [
-    { id: "7715627436276206869", title: "Santo Cristo de Esquipulas, patrimonio de la humanidad" },
-    { id: "7705584355049000212", title: "5 datos del Parque Nacional Diriá en Santa Cruz" },
-    { id: "7692240273715268884", title: "Fin de semana en Glamping Paraíso, Isla Venado" },
-    { id: "7685190893938298133", title: "Visitamos la mejor pizzería de Guanacaste según Google Maps y Tripadvisor" },
-    { id: "7674780941943950612", title: "Nos fuimos a conocer el cerro La Esperanza en Santa Cruz, Guanacaste" },
-    { id: "7670010216884243733", title: "Un pueblo abandonado en Nicoya: Las Lajas" },
+    {
+      id: "7715627436276206869",
+      title: "Santo Cristo de Esquipulas, patrimonio de la humanidad",
+      image: "https://i.ibb.co/n8mt0LwV/1000283054-01.webp",
+    },
+    {
+      id: "7705584355049000212",
+      title: "5 datos del Parque Nacional Diriá en Santa Cruz",
+      image: "https://i.ibb.co/G453f0JV/DJI-0678.webp",
+    },
+    {
+      id: "7692240273715268884",
+      title: "Fin de semana en Glamping Paraíso, Isla Venado",
+      image: "https://i.ibb.co/6J8j38f7/image00001.webp",
+    },
+    {
+      id: "7685190893938298133",
+      title: "Visitamos la mejor pizzería de Guanacaste según Google Maps y Tripadvisor",
+      image: "https://i.ibb.co/xSD9wMnM/image00002.webp",
+    },
+    {
+      id: "7674780941943950612",
+      title: "Nos fuimos a conocer el punto más alto de Santa Cruz, Guanacaste",
+      image: "https://i.ibb.co/W4kBGc8q/image00004.webp",
+    },
+    {
+      id: "7670010216884243733",
+      title: "Un pueblo abandonado en Nicoya: Las Lajas",
+      image: "https://i.ibb.co/q3Q679YG/image00003.webp",
+    },
     {
       id: "7668153323341483285",
       title: "Recorrimos 200 km para vivir el 25 de julio en distintas zonas de Guanacaste",
+      image: "https://i.ibb.co/23B2zGxj/image3-8-3.webp",
     },
-    { id: "7666312460739480853", title: "Nuestra experiencia en el Festival de la Tortilla en Corralillo" },
-    { id: "7665187849268137236", title: "La historia detrás de la serie Voces de Esperanza" },
+    {
+      id: "7666312460739480853",
+      title: "Nuestra experiencia en el Festival de la Tortilla en Corralillo",
+      image: "https://i.ibb.co/PGGctH4S/image4-2.webp",
+    },
+    {
+      id: "7665187849268137236",
+      title: "La historia detrás de la serie Voces de Esperanza",
+      image: "https://i.ibb.co/BKy9V9Mp/Chat-GPT-Image-14-jul-2026-21-30-30.webp",
+    },
   ],
 };
 
@@ -371,6 +400,10 @@ export const tiktokVideoUrl = (user: string, id: string) => `https://www.tiktok.
 
 // ─────────────────────────────────────────────────────────────
 // DETRÁS DE CÁMARA
+// Si "url" es un video de TikTok, se reproduce dentro de la página, igual que los TikToks de arriba.
+// Usa el enlace LARGO (el que trae /video/ y un número), no el corto de vt.tiktok.com:
+//   https://www.tiktok.com/@pineda_photography_cr/video/7490377764336389382
+// Para sacarlo: abre el enlace corto en el navegador y copia la dirección a la que te lleva.
 // ─────────────────────────────────────────────────────────────
 export const behindTheScenes: Omit<Production, "type" | "year">[] = [
   {
@@ -378,20 +411,20 @@ export const behindTheScenes: Omit<Production, "type" | "year">[] = [
     description:
       "Las fotos más especiales son aquellas que capturan emociones reales; en esta propuesta de matrimonio, nos escondimos sin que la novia lo supiera, obteniendo momentos llenos de emoción y una reacción inolvidable.",
     image: "https://i.ibb.co/pBnYW6V8/PROPUESTA.webp",
-    url: "https://vt.tiktok.com/ZStNoGfkw/",
+    url: "https://www.tiktok.com/@pineda_photography_cr/video/7490377764336389382",
   },
   {
     title: "Detrás de cámara: 15 años en Hacienda Pinilla",
     description:
       "Una sesión de 15 años entre el mar y el atardecer de Hacienda Pinilla. Así se vivió, del otro lado de la cámara, una tarde pensada solo para ella.",
-    image: "",
-    url: null,
+    image: "https://i.ibb.co/WpPpt0qm/1751771001093.webp",
+    url: "https://www.tiktok.com/@pineda_photography_cr/video/7528569837644221752",
   },
   {
     title: "Detrás de cámara: 15 años en Playa Flamingo",
     description:
       "Vestido, arena y olas en Playa Flamingo. Te mostramos cómo creamos las fotos de esta quinceañera, desde las poses hasta la luz perfecta.",
-    image: "",
-    url: null,
+    image: "https://i.ibb.co/6RR9BjgL/15a-os2.webp",
+    url: "https://www.tiktok.com/@pineda_photography_cr/video/7688548113966976277",
   },
 ];

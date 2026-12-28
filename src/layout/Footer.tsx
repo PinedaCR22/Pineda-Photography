@@ -32,12 +32,13 @@ const Footer = () => {
       <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-14">
         {/* Fila principal: logo, menú y redes */}
         <div className="flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <Link to="/" className="font-display text-2xl whitespace-nowrap italic">
-              Pineda Photography
-            </Link>
-            <p className="mt-1 text-sm text-muted">Fotografiando momentos</p>
-          </div>
+          <Link to="/" className="flex items-center gap-3.5">
+            <img src="/favicon.ico" alt="" width={48} height={48} className="h-12 w-12 shrink-0" />
+            <span>
+              <span className="block font-display text-2xl whitespace-nowrap italic">Pineda Photography</span>
+              <span className="mt-1 block text-sm text-muted">Fotografiando momentos</span>
+            </span>
+          </Link>
 
           <nav aria-label="Pie de página">
             <ul className="flex flex-wrap gap-x-7 gap-y-3 text-[15px]">

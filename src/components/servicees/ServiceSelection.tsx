@@ -1,30 +1,55 @@
+import { useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { FiArrowUpRight } from "react-icons/fi";
 import SafeImage from "../SafeImage";
-import { serviceCategories, servicePath, servicesIn } from "../../data/services";
+import { serviceCategories, servicePath, services, servicesIn } from "../../data/services";
+import { TesoroCard } from "../Tesoro"; // TEMPORAL: dinámica del tesoro (enero 2027)
 
 // Página de Servicios: portada + pestañas por categoría + tarjetas.
 // La categoría elegida queda en la dirección (/services?categoria=negocios),
 // así se puede compartir el enlace con la categoría ya abierta.
 
+// Pestaña "Todos": va primero y es la que se abre al entrar. Muestra todo en orden alfabético.
+const ALL = {
+  slug: "todos",
+  name: "Todos",
+  description: "Todos los servicios que ofrecemos, en orden alfabético.",
+};
+const allServices = [...services].sort((a, b) => a.name.localeCompare(b.name, "es"));
+
 const ServiceSelection = () => {
   const [params, setParams] = useSearchParams();
-  const active = serviceCategories.find((c) => c.slug === params.get("categoria")) ?? serviceCategories[0];
-  const list = servicesIn(active.name);
+  const category = serviceCategories.find((c) => c.slug === params.get("categoria"));
+  const showingAll = !category; // sin categoría en la dirección (o ?categoria=todos) = Todos
+  const active = category ?? ALL;
+  const list = category ? servicesIn(category.name) : allServices;
+  const tabs = [
+    { slug: ALL.slug, name: ALL.name, count: services.length },
+    ...serviceCategories.map((c) => ({ slug: c.slug, name: c.name as string, count: servicesIn(c.name).length })),
+  ];
 
-  const choose = (slug: string) => setParams({ categoria: slug }, { replace: true, preventScrollReset: true });
+  const tabsAnchor = useRef<HTMLDivElement>(null); // marca invisible justo antes de la barra de filtros
+
+  // Al elegir una categoría: si ya bajaste, la página sube al inicio de la lista (igual que en Producciones)
+  const choose = (slug: string) => {
+    setParams({ categoria: slug }, { replace: true, preventScrollReset: true });
+    const anchor = tabsAnchor.current;
+    if (anchor && anchor.getBoundingClientRect().top < 77) {
+      const y = anchor.getBoundingClientRect().top + window.scrollY - 77;
+      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "smooth" }));
+    }
+  };
 
   return (
     <div className="bg-paper font-body text-ink">
       {/* Portada con foto (el menú va transparente encima, igual que en Inicio) */}
       <section className="relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden bg-ink text-white md:min-h-[540px]">
-        <img
-          src="/images/PORTADA.jpg"
-          alt=""
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        <img src="/images/PORTADA.jpg" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/30 to-black/80"
         />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/30 to-black/80" />
         <div className="mx-auto w-full max-w-[1440px] px-5 pt-32 pb-12 md:px-10 md:pb-16 lg:px-14">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -45,15 +70,16 @@ const ServiceSelection = () => {
         </div>
       </section>
 
-      {/* Pestañas de categoría: en celular, cuadrícula de 2×2 (todas visibles); en pantallas grandes, una fila */}
+      {/* Pestañas de categoría: una sola fila fija arriba al bajar; en celular se desliza de lado (como en Producciones) */}
+      <div ref={tabsAnchor} aria-hidden="true" />
       <div className="sticky top-[77px] z-30 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-14">
           <div
             role="tablist"
             aria-label="Categorías de servicios"
-            className="grid grid-cols-2 gap-x-4 py-2 md:-mb-px md:flex md:gap-10 md:py-0"
+            className="-mx-5 flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:gap-10 md:px-0 [&::-webkit-scrollbar]:hidden"
           >
-            {serviceCategories.map((c) => {
+            {tabs.map((c) => {
               const selected = c.slug === active.slug;
               return (
                 <button
@@ -64,12 +90,12 @@ const ServiceSelection = () => {
                   aria-selected={selected}
                   aria-controls="panel-servicios"
                   onClick={() => choose(c.slug)}
-                  className={`min-h-11 border-b-2 py-3 text-left text-[15px] transition-colors md:flex md:shrink-0 md:items-baseline md:gap-2 md:py-5 md:text-base md:whitespace-nowrap ${
+                  className={`-mb-px flex shrink-0 items-baseline gap-1.5 border-b-2 py-4 text-[15px] whitespace-nowrap transition-colors md:gap-2 md:py-5 md:text-base ${
                     selected ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"
                   }`}
                 >
                   {c.name}
-                  <span className="ml-1.5 text-xs tabular-nums md:ml-0">{servicesIn(c.name).length}</span>
+                  <span className="text-xs tabular-nums">{c.count}</span>
                 </button>
               );
             })}
@@ -94,7 +120,7 @@ const ServiceSelection = () => {
           >
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-12">
               <h2 className="text-[clamp(32px,4vw,52px)] leading-[0.95] font-medium tracking-[-0.035em]">
-                {active.name}
+                {showingAll ? "Todos los servicios" : active.name}
               </h2>
               <p className="max-w-sm text-[17px] leading-relaxed text-ink/75">{active.description}</p>
             </div>
@@ -126,6 +152,8 @@ const ServiceSelection = () => {
                   </Link>
                 </li>
               ))}
+              {/* TEMPORAL: tesoro escondido, solo en Negocios y solo en las fechas de la dinámica */}
+              {category?.slug === "negocios" && <TesoroCard index={list.length} />}
             </ul>
           </motion.div>
         </AnimatePresence>
