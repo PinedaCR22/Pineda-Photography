@@ -4,10 +4,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { FiArrowDown, FiArrowUpRight, FiChevronLeft, FiChevronRight, FiPlay } from "react-icons/fi";
 import { FaTiktok } from "react-icons/fa";
 import SafeImage from "../components/SafeImage";
-import PhotoCollage from "../components/PhotoCollage";
+import { imgSrcSet, imgUrl } from "../lib/image";
 import {
   behindTheScenes,
-  heroPhotos,
+  heroImage,
   productions,
   productionTypes,
   series,
@@ -18,7 +18,7 @@ import {
 } from "../data/productions";
 
 // Página de Producciones:
-//   Portada con collage en movimiento (fotos en heroPhotos)
+//   Portada con una sola foto (heroImage), igual que en Servicios
 //   01 — Producciones: trabajos con filtros por categoría (?tipo=eventos ...).
 //        La barra de filtros se queda fija arriba al bajar, como en Servicios.
 //        "Voces de Esperanza" es una categoría más, con sus 7 videos.
@@ -99,7 +99,7 @@ const EpisodeCard = ({
   const Wrapper = url ? "a" : "div";
   return (
     <Wrapper {...(url ? { href: url, ...external } : {})} className="group flex h-full flex-col">
-      <div className="relative aspect-[16/10] overflow-hidden bg-line">
+      <div className="relative aspect-[4/5] overflow-hidden bg-line">
         <SafeImage
           src={image}
           alt={`${series.title}: ${label}`}
@@ -131,6 +131,67 @@ const EpisodeCard = ({
   );
 };
 
+// ───────── Tarjeta de detrás de cámara ─────────
+// Si el enlace es de TikTok, al tocarla el video se reproduce aquí mismo (como los TikToks de arriba).
+// Si es de otra red, abre el enlace.
+const tiktokIdFrom = (url: string | null) => url?.match(/tiktok\.com\/.*\/video\/(\d+)/)?.[1];
+
+const BackstageCard = ({ item }: { item: (typeof behindTheScenes)[number] }) => {
+  const [playing, setPlaying] = useState(false);
+  const tiktokId = tiktokIdFrom(item.url);
+
+  if (playing && tiktokId) {
+    return (
+      <div className="mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden rounded-xl bg-black md:max-w-none md:rounded-2xl">
+        <iframe
+          src={`https://www.tiktok.com/player/v1/${tiktokId}?autoplay=1&music_info=0&description=0&rel=0`}
+          title={item.title}
+          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+          className="h-full w-full border-0"
+        />
+      </div>
+    );
+  }
+
+  const content = (
+    <>
+      <SafeImage
+        src={item.image}
+        alt={item.title}
+        loading="lazy"
+        sizes="(min-width: 768px) 33vw, 100vw"
+        className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+      {item.url && (
+        <span className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition group-hover:bg-white group-hover:text-ink">
+          <FiPlay className="ml-0.5" aria-hidden="true" />
+        </span>
+      )}
+      <span className="absolute inset-x-0 bottom-0 block p-5 text-left text-white md:p-6">
+        <span className="block text-lg leading-snug font-medium md:text-xl">{item.title}</span>
+        <span className="mt-2 line-clamp-3 block text-sm leading-relaxed text-white/70">{item.description}</span>
+      </span>
+    </>
+  );
+  const box =
+    "group relative block w-full aspect-[4/3] overflow-hidden rounded-xl bg-white/5 md:aspect-[9/14] md:rounded-2xl";
+
+  if (tiktokId)
+    return (
+      <button type="button" onClick={() => setPlaying(true)} aria-label={`Reproducir: ${item.title}`} className={box}>
+        {content}
+      </button>
+    );
+  if (item.url)
+    return (
+      <a href={item.url} {...external} className={box}>
+        {content}
+      </a>
+    );
+  return <div className={box}>{content}</div>;
+};
+
 // ───────── Tarjeta de TikTok ─────────
 // Muestra una portada liviana; el reproductor de TikTok se carga solo al tocarla.
 // En celular: cuadrícula de 2 columnas (las tarjetas completas, sin cortes).
@@ -154,19 +215,37 @@ const TikTokCard = ({ video, index, hiddenOnPhone }: { video: TikTokVideo; index
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          className="group flex h-full w-full flex-col justify-between bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-white/[0.08] p-3.5 text-left text-white transition hover:from-white/[0.12] md:p-6"
+          className="group relative flex h-full w-full flex-col justify-between bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-white/[0.08] p-3.5 text-left text-white transition hover:from-white/[0.12] md:p-6"
           aria-label={`Reproducir: ${video.title}`}
         >
-          <span className="flex items-center justify-between">
-            <span className="font-display text-3xl text-white/25 italic md:text-5xl">
+          {/* Portada opcional (campo "image" en productions.ts) */}
+          {video.image && (
+            <>
+              <SafeImage
+                src={video.image}
+                alt=""
+                loading="lazy"
+                sizes="(min-width: 1024px) 23vw, (min-width: 768px) 30vw, 50vw"
+                className="absolute inset-0 -z-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/80"
+              />
+            </>
+          )}
+          <span className="relative flex items-center justify-between">
+            <span
+              className={`font-display text-3xl italic md:text-5xl ${video.image ? "text-white/70" : "text-white/25"}`}
+            >
               {String(index + 1).padStart(2, "0")}
             </span>
             <FaTiktok className="text-base text-white/60 md:text-xl" aria-hidden="true" />
           </span>
-          <span className="flex h-11 w-11 items-center justify-center self-center rounded-full bg-white text-ink transition group-hover:scale-110 md:h-14 md:w-14">
+          <span className="relative flex h-11 w-11 items-center justify-center self-center rounded-full bg-white text-ink transition group-hover:scale-110 md:h-14 md:w-14">
             <FiPlay className="ml-1 text-lg md:text-xl" aria-hidden="true" />
           </span>
-          <span className="text-sm leading-snug font-medium md:text-lg">{video.title}</span>
+          <span className="relative text-sm leading-snug font-medium md:text-lg">{video.title}</span>
         </button>
       )}
     </div>
@@ -188,8 +267,8 @@ const Productions = () => {
     return () => window.clearTimeout(t);
   }, [hash]);
 
-  // Sin filtro en la dirección se abre la primera categoría (Eventos)
-  const tipo = params.get("tipo") ?? productionTypes[0].slug;
+  // Sin filtro en la dirección se abre "Todas"
+  const tipo = params.get("tipo") ?? ALL_SLUG;
   const showingSeries = tipo === SERIES_SLUG;
   const showingAll = tipo === ALL_SLUG;
   const active =
@@ -207,15 +286,15 @@ const Productions = () => {
     }
   };
 
-  // Orden de la barra: las categorías, luego la serie y al final "Todas"
+  // Orden de la barra: "Todas" primero, luego las categorías y al final la serie
   const chips = [
+    { slug: ALL_SLUG, name: "Todas", count: productions.length },
     ...productionTypes.map((t) => ({
       slug: t.slug,
       name: t.name,
       count: productions.filter((p) => p.type === t.slug).length,
     })),
     { slug: SERIES_SLUG, name: series.title, count: series.episodes.length + 1 },
-    { slug: ALL_SLUG, name: "Todas", count: productions.length },
   ];
   const selectedSlug = showingSeries ? SERIES_SLUG : showingAll ? ALL_SLUG : active!.slug;
   const description = showingSeries
@@ -227,18 +306,23 @@ const Productions = () => {
   const scrollTiktok = (dir: 1 | -1) =>
     tiktokRow.current?.scrollBy({ left: dir * tiktokRow.current.clientWidth * 0.8, behavior: "smooth" });
 
-  const hasCollage = heroPhotos.some((p) => p.trim() !== "");
-
   return (
     <div className="bg-paper font-body text-ink">
       {/* ───────── Portada (el menú va transparente encima) ───────── */}
       <section className="relative isolate flex min-h-[560px] flex-col justify-end overflow-hidden bg-ink text-white md:min-h-[660px]">
-        <PhotoCollage photos={heroPhotos} />
+        {heroImage && (
+          <img
+            src={imgUrl(heroImage, 1600)}
+            srcSet={imgSrcSet(heroImage)}
+            sizes="100vw"
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 -z-20 h-full w-full object-cover"
+          />
+        )}
         <div
           aria-hidden="true"
-          className={`absolute inset-0 -z-10 bg-gradient-to-b ${
-            hasCollage ? "from-black/65 via-black/45 to-black/90" : "from-black/0 to-black/40"
-          }`}
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/30 to-black/80"
         />
         <div className="mx-auto w-full max-w-[1440px] px-5 pt-36 pb-12 md:px-10 md:pb-16 lg:px-14">
           <motion.p
@@ -264,7 +348,8 @@ const Productions = () => {
             className="mt-8 flex flex-col gap-8 md:mt-10 md:flex-row md:items-end md:justify-between"
           >
             <p className="max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
-              Eventos, certámenes, música, negocios y proyectos propios y el contenido que compartimos en Tik Tok de las aventuras que vivimos.
+              Eventos, certámenes, música, negocios y proyectos propios y el contenido que compartimos en Tik Tok de las
+              aventuras que vivimos.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -466,38 +551,11 @@ const Productions = () => {
           {/* Detrás de cámara y vlogs */}
           <p className="mt-14 mb-6 text-xs tracking-[0.25em] text-paper/50 uppercase md:mt-16">Detrás de cámara</p>
           <div className="grid gap-4 md:grid-cols-3 md:gap-6 lg:gap-8">
-            {behindTheScenes.map((b, i) => {
-              const Wrapper = b.url ? "a" : "div";
-              return (
-                <motion.div {...reveal(i * 0.08)} key={b.title} className="w-full">
-                  <Wrapper
-                    {...(b.url ? { href: b.url, ...external } : {})}
-                    className="group relative block aspect-[4/3] overflow-hidden rounded-xl bg-white/5 md:aspect-[9/14] md:rounded-2xl"
-                  >
-                    <SafeImage
-                      src={b.image}
-                      alt={b.title}
-                      loading="lazy"
-                      sizes="(min-width: 768px) 33vw, 80vw"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
-                    />
-                    {b.url && (
-                      <span className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition group-hover:bg-white group-hover:text-ink">
-                        <FiPlay className="ml-0.5" aria-hidden="true" />
-                      </span>
-                    )}
-                    <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
-                      <h3 className="text-lg leading-snug font-medium md:text-xl">{b.title}</h3>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/70">{b.description}</p>
-                    </div>
-                  </Wrapper>
-                </motion.div>
-              );
-            })}
+            {behindTheScenes.map((b, i) => (
+              <motion.div {...reveal(i * 0.08)} key={b.title} className="w-full">
+                <BackstageCard item={b} />
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
