@@ -11,6 +11,7 @@ const Services = lazy(() => import("./pages/services"));
 const ServicePage = lazy(() => import("./pages/ServicesPage"));
 const Productions = lazy(() => import("./pages/productions"));
 const Contact = lazy(() => import("./pages/contact"));
+const WebDevelopment = lazy(() => import("./pages/web"));
 
 // Mientras se descarga una página: fondo del sitio, para que no salte el pie de página
 const PageLoading = () => <div className="min-h-screen bg-paper" aria-busy="true" />;
@@ -27,6 +28,7 @@ const AppRoutes = () => {
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
           <Route path="/productions" element={<Productions />} />
+          <Route path="/desarrollo-web" element={<WebDevelopment />} />
           <Route path="/contact" element={<Contact />} />
 
           {/* Servicios: una sola ruta para todos.

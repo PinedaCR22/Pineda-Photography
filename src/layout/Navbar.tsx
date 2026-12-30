@@ -9,6 +9,7 @@ const links = [
   { label: "Inicio", to: "/" },
   { label: "Servicios", to: "/services" },
   { label: "Producciones", to: "/productions" },
+  { label: "Desarrollo web", to: "/desarrollo-web" },
 ];
 
 const contact = {
@@ -27,7 +28,7 @@ const socialLinks = [
 
 // Páginas que empiezan con una foto a pantalla completa: ahí el menú va
 // transparente con letras blancas encima de la foto, igual que en Inicio.
-const pagesWithPhoto = ["/", "/services", "/productions"];
+const pagesWithPhoto = ["/", "/services", "/productions", "/desarrollo-web"];
 
 // Estilo de los enlaces de escritorio: línea fina que aparece debajo.
 // Usan el color "actual" para adaptarse a fondo claro u oscuro.
