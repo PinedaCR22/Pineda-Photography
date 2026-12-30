@@ -161,7 +161,7 @@ export const PixelChat = ({ links }: { links: PixelLinks }) => {
         role="log"
         aria-live="polite"
         aria-label={`Conversación con ${pixel.name}`}
-        className="h-[400px] space-y-4 overflow-y-auto overscroll-contain px-4 py-5 md:h-[440px] md:px-5"
+        className="h-[400px] space-y-4 overflow-y-auto px-4 py-5 md:h-[440px] md:px-5"
       >
         {messages.map((m) =>
           m.from === "user" ? (
@@ -282,9 +282,10 @@ const SEEN_KEY = "pixel-saludo";
 
 // Mensajes que van cambiando arriba de la camarita
 const TIPS = [
-  "¡Pregúntale a Pixel!",
+  "¡Pregúntale a Pixel! 👋",
   "Tu asistente virtual",
   "¿Dudas? Te respondo al instante",
+  "¿Cuánto cuesta tu página?",
 ];
 
 export const PixelLauncher = ({ hidden }: { hidden: boolean }) => {

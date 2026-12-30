@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import {
   FiArrowDown,
   FiArrowUpRight,
@@ -103,6 +103,7 @@ const SectionTitle = ({ lead, accent }: { lead: string; accent: string }) => (
 const Keyframes = () => (
   <style>{`
     @keyframes web-scroll { 0%, 12% { transform: translateY(0) } 88%, 100% { transform: translateY(-58%) } }
+    @keyframes web-pan { 0%, 12% { object-position: 50% 0% } 88%, 100% { object-position: 50% 100% } }
     @keyframes web-bar { 0%, 100% { transform: scaleY(.35) } 50% { transform: scaleY(1) } }
     @keyframes web-cursor {
       0% { transform: translate(150px, 130px); opacity: 0 } 8% { opacity: 1 }
@@ -117,6 +118,40 @@ const Keyframes = () => (
     @media (prefers-reduced-motion: reduce) { [class*="anim-"] { animation: none !important } }
   `}</style>
 );
+
+// ─────────────────────────────────────────────────────────────
+// ESCALADO: las maquetas se dibujan SIEMPRE al mismo tamaño "de diseño" y luego
+// se achican (o agrandan un poco) para caber. Así se ven idénticas en un celular
+// y en una computadora, solo que más pequeñas.
+// ─────────────────────────────────────────────────────────────
+const useWidth = <T extends HTMLElement>() => {
+  const ref = useRef<T>(null);
+  const [width, setWidth] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    setWidth(el.getBoundingClientRect().width);
+    const ro = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, width] as const;
+};
+
+const Scaled = ({ w, h, max = 1, children }: { w: number; h: number; max?: number; children: React.ReactNode }) => {
+  const [ref, width] = useWidth<HTMLDivElement>();
+  const s = width ? Math.min(max, width / w) : 1;
+  return (
+    <div ref={ref} className="relative w-full" style={{ height: h * s }}>
+      <div
+        className="absolute top-0 left-1/2 origin-top"
+        style={{ width: w, height: h, transform: `translateX(-50%) scale(${s})` }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
 
 // ─────────────────────────────────────────────────────────────
 // PANTALLA EN VIVO (portada)
@@ -271,7 +306,7 @@ const TabletDemo = () => {
       </Build>
       <Build i={2} className="h-5">
         <div className="flex h-full gap-1.5 text-[9px]">
-          {["Todo", "Vestidos", "Blusas", "Accesorios"].map((c, k) => (
+          {["Todo", "Bikinis", "Enterizos", "Novedades"].map((c, k) => (
             <span
               key={c}
               className={`flex items-center rounded-full px-2.5 ${k === 0 ? "bg-gold text-ink" : "bg-white/10 text-white/70"}`}
@@ -282,14 +317,14 @@ const TabletDemo = () => {
         </div>
       </Build>
       <div className="grid grid-cols-2 gap-2 @sm:grid-cols-3">
-        {["Vestido lino", "Blusa playa", "Sombrero", "Falda midi", "Bolso tejido", "Sandalias"].map((name, k) => (
-          <Build key={name} i={3 + k} className="h-[130px]">
+        {d.products.map((prod, k) => (
+          <Build key={k} i={3 + k} className="h-[130px]">
             <div className="flex h-full flex-col gap-1">
               <div className="min-h-0 flex-1 overflow-hidden rounded">
-                <Img src={pic(d.products[k], 5 + k, 300)} />
+                <Img src={pic(prod.image, 5 + k, 300)} />
               </div>
-              <span className="text-[9px] text-white/80">{name}</span>
-              <span className="text-[9px] font-medium text-gold">₡ {(9 + k * 3) * 1000}</span>
+              <span className="text-[9px] text-white/80">{prod.name}</span>
+              <span className="text-[9px] font-medium text-gold">{prod.price}</span>
             </div>
           </Build>
         ))}
@@ -376,41 +411,42 @@ const DEMOS: Record<DeviceId, () => React.JSX.Element> = {
   phone: PhoneDemo,
 };
 
+// Tamaño "de diseño" de cada aparato (en píxeles). Se escala para caber en la pantalla.
+const SIZE: Record<DeviceId, { w: number; h: number }> = {
+  desktop: { w: 720, h: 440 },
+  tablet: { w: 440, h: 460 },
+  phone: { w: 236, h: 460 },
+};
+
 const LiveScreen = () => {
   const [device, setDevice] = useState<DeviceId>("desktop");
   const [changed, setChanged] = useState(false);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [boxWidth, setBoxWidth] = useState(0);
+  const [boxRef, boxWidth] = useWidth<HTMLDivElement>();
 
-  // Medimos el espacio disponible para darle a cada aparato un tamaño creíble
-  useEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setBoxWidth(entry.contentRect.width));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const width = !boxWidth
-    ? "100%"
-    : device === "desktop"
-      ? boxWidth
-      : device === "tablet"
-        ? Math.min(boxWidth * 0.86, 440)
-        : Math.min(boxWidth * 0.62, 235);
+  // Cuánto se achica cada aparato para caber (nunca se agranda)
+  const fit = (d: DeviceId) => (boxWidth ? Math.min(1, boxWidth / SIZE[d].w) : 1);
+  const { w, h } = SIZE[device];
+  const s = fit(device);
 
   const Demo = DEMOS[device];
 
   return (
     <div>
-      {/* Contenedor con altura fija para que la página no salte al cambiar de aparato */}
-      <div ref={boxRef} className="flex h-[420px] items-start justify-center md:h-[460px]" aria-hidden="true">
+      {/* La altura se ajusta al aparato elegido (con animación solo al cambiar de aparato) */}
+      <motion.div
+        ref={boxRef}
+        className="relative"
+        initial={false}
+        animate={{ height: h * s }}
+        transition={{ duration: changed ? 0.7 : 0, ease: EASE }}
+        aria-hidden="true"
+      >
         <motion.div
           initial={false}
-          animate={{ width }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className={`@container h-full overflow-hidden bg-[#1e1e1e] transition-[border-radius] duration-500 ${FRAME[device]}`}
-          style={{ width: "100%" }}
+          animate={{ width: w, height: h, scale: s }}
+          transition={{ duration: changed ? 0.7 : 0, ease: EASE }}
+          style={{ x: "-50%", transformOrigin: "50% 0%" }}
+          className={`@container absolute top-0 left-1/2 overflow-hidden bg-[#1e1e1e] transition-[border-radius] duration-500 ${FRAME[device]}`}
         >
           <BuildDelay.Provider value={changed ? 0.35 : 0.9}>
             <motion.div
@@ -424,10 +460,10 @@ const LiveScreen = () => {
             </motion.div>
           </BuildDelay.Provider>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Botones para cambiar de aparato */}
-      <div role="group" aria-label="Ver en" className="mt-5 flex justify-center gap-2">
+      <div role="group" aria-label="Ver en" className="mt-5 flex flex-wrap justify-center gap-2">
         {DEVICES.map(({ id, label, Icon }) => {
           const selected = device === id;
           return (
@@ -439,7 +475,7 @@ const LiveScreen = () => {
                 setDevice(id);
                 setChanged(true);
               }}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs transition md:text-sm ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs transition min-[380px]:gap-2 min-[380px]:px-4 md:text-sm ${
                 selected
                   ? "border-gold bg-gold text-ink"
                   : "border-white/15 text-white/70 hover:border-white/40 hover:text-white"
@@ -530,34 +566,79 @@ const MiniWeb = ({ images }: { images: string[] }) => {
   );
 };
 
-const MiniSystem = () => (
-  <div className="flex h-full flex-col gap-3 rounded-lg border border-white/15 bg-[#1e1e1e] p-3">
-    <div className="flex items-end gap-1.5" style={{ height: "55%" }}>
-      {[0.6, 0.9, 0.45, 0.75, 1, 0.55, 0.8].map((h, i) => (
-        <span
-          key={i}
-          className="anim-bar flex-1 origin-bottom rounded-t bg-gold/80 [animation:web-bar_2.6s_ease-in-out_infinite]"
-          style={{ height: `${h * 100}%`, animationDelay: `${i * 0.18}s` }}
-        />
-      ))}
+// Sistema administrativo: panel con resumen, gráfico en movimiento y el equipo
+const TEAM = [
+  { name: "Andrea M.", role: "Ventas", value: "32 ventas" },
+  { name: "Luis R.", role: "Inventario", value: "128 productos" },
+  { name: "Sofía C.", role: "Reservas", value: "14 citas" },
+];
+
+const MiniSystem = ({ images }: { images: string[] }) => (
+  <MiniBrowser url="app.tunegocio.cr">
+    <div className="flex h-full flex-col gap-2.5 p-3">
+      <div className="flex items-center justify-between">
+        <span className="font-display text-sm text-white italic">Panel de control</span>
+        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] text-white/60">Hoy</span>
+      </div>
+      {/* Resumen del día */}
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          ["Ventas", "₡ 485 000"],
+          ["Pedidos", "46"],
+          ["Clientes nuevos", "9"],
+        ].map(([label, value]) => (
+          <div key={label} className="rounded-md bg-white/[0.06] px-2.5 py-2">
+            <span className="block text-[8px] text-white/50 uppercase">{label}</span>
+            <span className="text-sm font-medium text-white">{value}</span>
+          </div>
+        ))}
+      </div>
+      {/* Gráfico */}
+      <div className="flex min-h-0 flex-1 items-end gap-1.5 rounded-md bg-white/[0.03] px-2 pt-2">
+        {[0.6, 0.9, 0.45, 0.75, 1, 0.55, 0.8, 0.65, 0.95].map((h, i) => (
+          <span
+            key={i}
+            className="anim-bar flex-1 origin-bottom rounded-t bg-gold/80 [animation:web-bar_2.6s_ease-in-out_infinite]"
+            style={{ height: `${h * 100}%`, animationDelay: `${i * 0.18}s` }}
+          />
+        ))}
+      </div>
+      {/* Equipo */}
+      <div className="grid grid-cols-3 gap-2">
+        {TEAM.map((t, k) => (
+          <div key={t.name} className="flex items-center gap-2 rounded-md bg-white/[0.06] p-1.5">
+            <div className="h-11 w-9 shrink-0 overflow-hidden rounded">
+              <Img src={pic(images[k] ?? "", 20 + k, 120)} />
+            </div>
+            <div className="min-w-0">
+              <span className="block truncate text-[10px] font-medium text-white">{t.name}</span>
+              <span className="block text-[8px] text-white/50">{t.role}</span>
+              <span className="mt-0.5 flex items-center gap-1 text-[8px] text-gold">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
+                {t.value}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
-    <div className="flex flex-1 flex-col justify-around border-t border-white/15 pt-2">
-      {[0, 1, 2].map((r) => (
-        <div key={r} className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-          <span className="h-1.5 flex-1 rounded bg-white/15" />
-          <span className="h-1.5 w-8 rounded bg-white/30" />
-        </div>
-      ))}
-    </div>
-  </div>
+  </MiniBrowser>
 );
 
+type MiniProps = { images: string[]; items?: { name: string; price: string }[] };
+
 // Tienda en línea: la persona elige un producto y aparece "Pago aprobado"
-const PRODUCTS = ["Vestido", "Blusa playa", "Sombrero", "Bolso tejido", "Sandalias"];
+// Nombres y precios por si en web.ts no vienen (items)
+const PRODUCTS = [
+  { name: "Producto 1", price: "₡20 000" },
+  { name: "Producto 2", price: "₡20 000" },
+  { name: "Producto 3", price: "₡20 000" },
+  { name: "Producto 4", price: "₡20 000" },
+  { name: "Producto 5", price: "₡20 000" },
+];
 const PICKED = 1; // el producto que "elige" el cursor
 
-const MiniStore = ({ images }: { images: string[] }) => (
+const MiniStore = ({ images, items = PRODUCTS }: MiniProps) => (
   <MiniBrowser url="www.boutiquemarea.cr">
     <div className="flex h-full flex-col p-3">
       <div className="flex items-center justify-between">
@@ -570,9 +651,9 @@ const MiniStore = ({ images }: { images: string[] }) => (
         </span>
       </div>
       <div className="mt-3 grid flex-1 grid-cols-3 content-start gap-2 @md:grid-cols-5">
-        {PRODUCTS.map((name, k) => (
+        {items.slice(0, 5).map((prod, k) => (
           <div
-            key={name}
+            key={k}
             className={`relative rounded-md bg-white/[0.06] p-1.5 ${
               k === PICKED
                 ? "anim-pick outline-2 outline-offset-1 outline-transparent [animation:web-pick_6s_ease-in-out_infinite]"
@@ -582,8 +663,8 @@ const MiniStore = ({ images }: { images: string[] }) => (
             <div className="aspect-[4/5] overflow-hidden rounded">
               <Img src={pic(images[k] ?? "", 5 + k, 250)} />
             </div>
-            <span className="mt-1 block truncate text-[9px] text-white/80">{name}</span>
-            <span className="block text-[9px] font-medium text-gold">₡ {(9 + k * 3) * 1000}</span>
+            <span className="mt-1 block truncate text-[9px] text-white/80">{prod.name}</span>
+            <span className="block text-[9px] font-medium text-gold">{prod.price}</span>
             {k === PICKED && (
               <FiMousePointer className="anim-cursor absolute top-1/2 left-1/2 z-10 text-xl text-white opacity-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] [animation:web-cursor_6s_ease-in-out_infinite] [fill:white]" />
             )}
@@ -612,7 +693,7 @@ const MiniStore = ({ images }: { images: string[] }) => (
   </MiniBrowser>
 );
 
-const MINIS: Record<Offer["icon"], (props: { images: string[] }) => React.JSX.Element> = {
+const MINIS: Record<Offer["icon"], (props: MiniProps) => React.JSX.Element> = {
   web: MiniWeb,
   system: MiniSystem,
   store: MiniStore,
@@ -623,24 +704,67 @@ const MINIS: Record<Offer["icon"], (props: { images: string[] }) => React.JSX.El
 // ─────────────────────────────────────────────────────────────
 const DEVICE_NAME = { phone: "teléfono", tablet: "tableta", laptop: "computadora" } as const;
 
-const Showcase = ({ project }: { project: WebProject }) => {
+// Tamaño real con el que se abre el sitio dentro de cada aparato (luego se escala)
+const VIEWPORT = {
+  laptop: { w: 1280, h: 800 },
+  tablet: { w: 768, h: 1024 },
+  phone: { w: 390, h: 845 },
+} as const;
+
+// El sitio real dentro del aparato, para navegarlo ahí mismo
+const LiveSite = ({ url, title, device }: { url: string; title: string; device: WebProject["device"] }) => {
+  const [ref, width] = useWidth<HTMLDivElement>();
+  const { w, h } = VIEWPORT[device];
+  const s = width ? width / w : 0;
+  return (
+    <div ref={ref} className="absolute inset-0 overflow-hidden bg-white">
+      {s > 0 && (
+        <iframe
+          src={url}
+          title={`Sitio de ${title}`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="absolute top-0 left-0 origin-top-left border-0"
+          style={{ width: w, height: h, transform: `scale(${s})` }}
+        />
+      )}
+    </div>
+  );
+};
+
+const Showcase = ({ project, live, onLive }: { project: WebProject; live: boolean; onLive: () => void }) => {
   const screen = (
-    <SafeImage
-      src={project.image}
-      alt={`${project.title} en ${DEVICE_NAME[project.device]}`}
-      loading="lazy"
-      sizes={project.device === "laptop" ? "(min-width: 1024px) 50vw, 100vw" : "460px"}
-      className="h-full w-full object-cover object-top"
-    />
+    <>
+      <SafeImage
+        src={project.image}
+        alt={`${project.title} en ${DEVICE_NAME[project.device]}`}
+        loading="lazy"
+        sizes={project.device === "laptop" ? "(min-width: 1024px) 50vw, 100vw" : "460px"}
+        className="anim-pan h-full w-full object-cover object-top [animation:web-pan_14s_ease-in-out_infinite_alternate]"
+      />
+      {project.url && live && <LiveSite url={project.url} title={project.title} device={project.device} />}
+      {/* Botón para abrir el sitio real (solo si el proyecto tiene dirección) */}
+      {project.url && !live && (
+        <button
+          type="button"
+          onClick={onLive}
+          className="group/live absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/60 via-transparent to-transparent pb-[8%]"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-xs font-medium text-ink shadow-lg transition group-hover/live:scale-105 sm:text-sm">
+            <FiMousePointer aria-hidden="true" /> Explorar el sitio en vivo
+          </span>
+        </button>
+      )}
+    </>
   );
 
   if (project.device === "phone")
     return (
-      <div className="mx-auto w-[min(62%,250px)] overflow-hidden rounded-[38px] border-[8px] border-[#2b2b2b] ring-1 ring-white/15">
+      <div className="w-full overflow-hidden rounded-[38px] border-[8px] border-[#2b2b2b] ring-1 ring-white/15">
         <div className="relative aspect-[9/19.5] bg-white/5">
           {screen}
           <span
-            className="absolute top-2 left-1/2 h-4 w-16 -translate-x-1/2 rounded-full bg-black"
+            className="pointer-events-none absolute top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-black"
             aria-hidden="true"
           />
         </div>
@@ -649,18 +773,140 @@ const Showcase = ({ project }: { project: WebProject }) => {
 
   if (project.device === "tablet")
     return (
-      <div className="mx-auto w-[min(82%,380px)] overflow-hidden rounded-[30px] border-[10px] border-[#2b2b2b] ring-1 ring-white/15">
-        <div className="aspect-[3/4] bg-white/5">{screen}</div>
+      <div className="w-full overflow-hidden rounded-[30px] border-[10px] border-[#2b2b2b] ring-1 ring-white/15">
+        <div className="relative aspect-[3/4] bg-white/5">{screen}</div>
       </div>
     );
 
   return (
     <div>
       <div className="rounded-t-xl border border-white/15 bg-[#1e1e1e] p-2 sm:p-2.5">
-        <div className="aspect-[16/10] overflow-hidden rounded-md bg-white/5">{screen}</div>
+        <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-white/5">{screen}</div>
       </div>
       <div className="mx-[-4%] h-3 rounded-b-xl bg-gradient-to-b from-[#3a3a3a] to-[#1a1a1a]" aria-hidden="true" />
     </div>
+  );
+};
+
+// Ancho de cada aparato dentro de su columna
+const DEVICE_WIDTH = { phone: "w-[min(62%,250px)]", tablet: "w-[min(82%,380px)]", laptop: "w-full" } as const;
+
+// Posición de las etiquetas que flotan alrededor de cada aparato
+const TAG_SPOTS = [
+  "top-[8%] -left-3 sm:-left-10",
+  "top-[44%] -right-3 sm:-right-10",
+  "bottom-[12%] -left-3 sm:-left-6",
+];
+
+// Proyecto completo: aparato animado + puntos + fotos del detrás de cámaras
+const ProjectRow = ({ p, i }: { p: WebProject; i: number }) => {
+  const [live, setLive] = useState(false);
+  const reduce = useReducedMotion();
+  const behind = (p.behind ?? []).filter(Boolean);
+
+  // El aparato entra "acostado" y se endereza mientras la persona baja por la página
+  const deviceRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: deviceRef, offset: ["start end", "center center"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const rotateX = useTransform(progress, [0, 1], [24, 0]);
+  const scale = useTransform(progress, [0, 1], [0.86, 1]);
+  const y = useTransform(progress, [0, 1], [60, 0]);
+
+  return (
+    <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className={`min-w-0 lg:col-span-7 ${i % 2 === 1 ? "lg:order-2" : ""}`} style={{ perspective: 1400 }}>
+        <motion.div
+          ref={deviceRef}
+          style={reduce ? undefined : { rotateX, scale, y }}
+          className={`relative mx-auto ${DEVICE_WIDTH[p.device]}`}
+        >
+          <Showcase project={p} live={live} onLive={() => setLive(true)} />
+
+          {/* Etiquetas que aparecen una a una y flotan junto al aparato */}
+          {!live &&
+            (p.tags ?? []).slice(0, 3).map((tag, k) => (
+              <motion.span
+                key={tag}
+                aria-hidden="true"
+                className={`pointer-events-none absolute z-20 ${TAG_SPOTS[k]}`}
+                initial={{ opacity: 0, scale: 0.7, y: 12 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true, margin: "-120px" }}
+                transition={{ delay: 0.5 + k * 0.35, type: "spring", stiffness: 260, damping: 18 }}
+              >
+                <motion.span
+                  className="flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 text-[11px] font-medium whitespace-nowrap text-ink shadow-[0_12px_30px_-10px_rgba(0,0,0,0.8)] sm:text-xs"
+                  animate={reduce ? undefined : { y: [0, -6, 0] }}
+                  transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: k * 0.6 }}
+                >
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-gold">
+                    <FiCheck className="text-[10px]" />
+                  </span>
+                  {tag}
+                </motion.span>
+              </motion.span>
+            ))}
+        </motion.div>
+
+        {live && (
+          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-paper/60">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" /> Estás navegando el sitio real
+            </span>
+            <button type="button" onClick={() => setLive(false)} className="underline hover:text-gold">
+              Cerrar vista en vivo
+            </button>
+          </p>
+        )}
+      </div>
+
+      <motion.div {...reveal(0.1)} className={`min-w-0 lg:col-span-5 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+        <p className="flex items-baseline gap-3 text-sm text-paper/60">
+          <span className="font-display text-2xl text-gold italic">{ROMAN[i]}.</span>
+          {p.type}
+        </p>
+        <h3 className="mt-4 text-[clamp(28px,3vw,40px)] leading-[1.05] font-medium tracking-[-0.02em]">{p.title}</h3>
+
+        {/* Lo que hace el proyecto */}
+        <ul className="mt-6 flex flex-col gap-2.5">
+          {p.features.map((f) => (
+            <li key={f} className="flex gap-3 text-[15px] leading-relaxed text-paper/80">
+              <FiCheck aria-hidden="true" className="mt-1 shrink-0 text-gold" />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* Detrás del proyecto: reuniones, visitas, trabajo con el cliente */}
+        {behind.length > 0 && (
+          <div className="mt-7">
+            <p className="text-xs font-medium tracking-[0.12em] text-paper/50 uppercase">Detrás del proyecto</p>
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {behind.slice(0, 3).map((src, k) => (
+                <SafeImage
+                  key={src}
+                  src={src}
+                  alt={`${p.title}, detrás del proyecto ${k + 1}`}
+                  loading="lazy"
+                  sizes="160px"
+                  className="aspect-[4/3] w-full rounded-md object-cover"
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {p.url && (
+          <a
+            href={p.url}
+            {...external}
+            className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium transition hover:border-gold hover:text-gold"
+          >
+            Visitar sitio <FiArrowUpRight aria-hidden="true" />
+          </a>
+        )}
+      </motion.div>
+    </article>
   );
 };
 
@@ -738,7 +984,7 @@ const WebDevelopment = () => {
           </div>
         )}
         <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-5 pt-32 pb-16 md:px-10 md:pt-40 md:pb-24 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:px-14">
-          <div>
+          <div className="min-w-0">
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -756,8 +1002,9 @@ const WebDevelopment = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mt-7 max-w-lg text-base leading-relaxed text-paper/70 md:text-lg"
             >
-              Páginas web, tiendas en línea y sistemas administrativos hechos a la medida, listos para verse bien en
-              cualquier pantalla. Pruébalo con los botones debajo de la pantalla.
+              Hoy no basta con solo tener redes sociales: Cuando un cliente busca lo que ofreces, lo primero que revisa es
+              internet. Creamos páginas web, tiendas en línea y sistemas a la medida que le dan confianza a tus clientes
+              y hacen crecer tu negocio.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -781,6 +1028,7 @@ const WebDevelopment = () => {
           </div>
 
           <motion.div
+            className="min-w-0"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
@@ -811,12 +1059,12 @@ const WebDevelopment = () => {
                 <motion.article
                   key={o.title}
                   {...reveal(i * 0.06)}
-                  className="group grid gap-8 border-t border-white/15 py-10 md:grid-cols-12 md:gap-10 md:py-14"
+                  className="group grid gap-8 border-t border-white/15 py-10 md:grid-cols-12 md:gap-x-10 md:py-14"
                 >
                   <span className="font-display text-5xl leading-none text-paper/30 italic transition-colors duration-500 group-hover:text-gold md:col-span-1 md:text-6xl">
                     {ROMAN[i]}
                   </span>
-                  <div className="md:col-span-6 lg:col-span-5">
+                  <div className="min-w-0 md:col-span-11 lg:col-span-5">
                     <h3 className="text-3xl font-medium tracking-[-0.02em] md:text-4xl">{o.title}</h3>
                     <p className="mt-4 max-w-md text-base leading-relaxed text-paper/65">{o.description}</p>
                     <ul className="mt-6 flex flex-col gap-2">
@@ -827,12 +1075,22 @@ const WebDevelopment = () => {
                         </li>
                       ))}
                     </ul>
+                    {o.price && (
+                      <p className="mt-7 flex items-baseline gap-2.5 border-t border-white/15 pt-5">
+                        <span className="text-sm text-paper/60">Desde</span>
+                        <span className="font-display text-3xl whitespace-nowrap text-gold italic md:text-4xl">
+                          {o.price}
+                        </span>
+                      </p>
+                    )}
                   </div>
                   <div
-                    className="h-72 md:col-span-5 md:h-80 lg:col-span-6 lg:col-start-7 lg:h-[360px]"
+                    className="w-full min-w-0 md:col-span-11 md:col-start-2 md:max-w-[620px] lg:col-span-6 lg:col-start-7 lg:max-w-none"
                     aria-hidden="true"
                   >
-                    <Mini images={o.images} />
+                    <Scaled w={520} h={340} max={1.25}>
+                      <Mini images={o.images} items={o.items} />
+                    </Scaled>
                   </div>
                 </motion.article>
               );
@@ -887,34 +1145,7 @@ const WebDevelopment = () => {
 
           <div className="mt-14 flex flex-col gap-20 md:mt-16 md:gap-28">
             {projects.map((p, i) => (
-              <motion.article
-                key={p.title}
-                {...reveal()}
-                className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
-              >
-                <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-                  <Showcase project={p} />
-                </div>
-                <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
-                  <p className="flex items-baseline gap-3 text-sm text-paper/60">
-                    <span className="font-display text-2xl text-gold italic">{ROMAN[i]}.</span>
-                    {p.type}
-                  </p>
-                  <h3 className="mt-4 text-[clamp(28px,3vw,40px)] leading-[1.05] font-medium tracking-[-0.02em]">
-                    {p.title}
-                  </h3>
-                  <p className="mt-4 max-w-md text-base leading-relaxed text-paper/65">{p.description}</p>
-                  {p.url && (
-                    <a
-                      href={p.url}
-                      {...external}
-                      className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium transition hover:border-gold hover:text-gold"
-                    >
-                      Visitar sitio <FiArrowUpRight aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </motion.article>
+              <ProjectRow key={p.title} p={p} i={i} />
             ))}
           </div>
         </div>
