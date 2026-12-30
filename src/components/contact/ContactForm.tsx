@@ -13,12 +13,43 @@ import { getService, serviceCategories } from "../../data/services";
 // Se envía por EmailJS (claves en el archivo .env) y, como alternativa,
 // arma el mismo mensaje para mandarlo por WhatsApp.
 // Si se llega desde un servicio (/contact?servicio=boda), ese servicio ya viene marcado.
+// Desde Desarrollo web se llega con /contact?servicio=desarrollo-web: ahí no se pide fecha,
+// porque el proyecto empieza con una reunión que se coordina después.
 
 const WHATSAPP_NUMBER = "50685042171";
-const nameRegex = /^[A-Za-zÁÉÍÓÚÜáéíóúüÑñ\s'.-]+$/;
-const phoneRegex = /^[+\d\s()-]{8,}$/;
+const WEB = "Desarrollo web";
+const WEB_DATE = "Por coordinar (reunión inicial)";
+// Nombre: solo letras (con tildes y ñ), espacios, apóstrofo y guion. Ej.: María José O'Neil
+const nameRegex = /^[A-Za-zÁÉÍÓÚÜáéíóúüÑñ' -]+$/;
+// Teléfono: acepta números extranjeros. Solo dígitos, espacios, guiones, paréntesis y un "+" al inicio.
+const phoneCharsRegex = /^\+?[\d\s()-]+$/;
+const digitsOf = (v: string) => v.replace(/\D/g, "");
+// Enlace de WhatsApp: si son 8 dígitos sin código de país, se asume Costa Rica (506)
+const whatsappLink = (v: string) => {
+  const d = digitsOf(v);
+  return `https://wa.me/${d.length === 8 && !v.trim().startsWith("+") ? `506${d}` : d}`;
+};
 
 type Errors = Partial<Record<"service" | "date" | "name" | "phone" | "send", string>>;
+type Values = { service: string; date: Date | null; name: string; phone: string };
+
+const getErrors = ({ service, date, name, phone }: Values): Errors => {
+  const e: Errors = {};
+  if (!service) e.service = "Elige el tipo de servicio.";
+  if (!date && service !== WEB) e.date = "Elige la fecha en el calendario.";
+
+  const n = name.trim();
+  if (!n) e.name = "Escribe tu nombre.";
+  else if (!nameRegex.test(n)) e.name = "El nombre solo puede llevar letras.";
+  else if (n.replace(/[^A-Za-zÁÉÍÓÚÜáéíóúüÑñ]/g, "").length < 2) e.name = "Escribe tu nombre completo.";
+
+  const p = phone.trim();
+  const digits = digitsOf(p).length;
+  if (!p) e.phone = "Escribe tu número.";
+  else if (!phoneCharsRegex.test(p)) e.phone = "El número solo puede llevar dígitos (y + al inicio).";
+  else if (digits < 7 || digits > 15) e.phone = "Revisa el número: debe tener entre 7 y 15 dígitos.";
+  return e;
+};
 
 const Step = ({ n, title, hint, children }: { n: string; title: string; hint?: string; children: React.ReactNode }) => (
   <fieldset className="border-t border-line pt-6 first:border-t-0 first:pt-0">
@@ -43,19 +74,21 @@ const inputClass = (error?: string) =>
 
 const ContactForm = () => {
   const [params] = useSearchParams();
-  const fromService = getService(params.get("servicio") ?? undefined);
+  const servicioParam = params.get("servicio") ?? undefined;
+  const fromService = getService(servicioParam);
+  const preselected = servicioParam === "desarrollo-web" ? WEB : (fromService?.name ?? "");
 
   // Opciones de servicio: las 4 categorías + video. Si vienen de un servicio, ese va primero.
   const options = [
     ...(fromService ? [fromService.name] : []),
     ...serviceCategories.map((c) => c.name),
     "Producción de video",
+    WEB,
     "Otro",
   ];
 
-  const [service, setService] = useState<string>(fromService?.name ?? "");
+  const [service, setService] = useState<string>(preselected);
   const [date, setDate] = useState<Date | null>(null);
-  const [noDate, setNoDate] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
@@ -63,26 +96,29 @@ const ContactForm = () => {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const dateText = noDate
-    ? "Por definir"
-    : date
-      ? format(date, "EEEE d 'de' MMMM 'de' yyyy", { locale: es })
-      : "";
+  const dateText = date ? format(date, "EEEE d 'de' MMMM 'de' yyyy", { locale: es }) : "";
+  const isWeb = service === WEB;
+  const dateTextCap = isWeb ? WEB_DATE : dateText.charAt(0).toUpperCase() + dateText.slice(1);
 
+  // Valida todo y muestra los errores (al enviar)
   const validate = (): boolean => {
-    const e: Errors = {};
-    if (!service) e.service = "Elige el tipo de servicio.";
-    if (!date && !noDate) e.date = "Elige una fecha o marca que aún no la tienes.";
-    if (!name.trim()) e.name = "Escribe tu nombre.";
-    else if (!nameRegex.test(name.trim())) e.name = "El nombre no puede llevar números.";
-    if (!phone.trim()) e.phone = "Escribe tu número.";
-    else if (!phoneRegex.test(phone.trim())) e.phone = "Revisa el número (mínimo 8 dígitos).";
+    const e = getErrors({ service, date, name, phone });
     setErrors(e);
     return Object.keys(e).length === 0;
   };
 
+  // Mientras escriben: si un campo ya mostraba error, se vuelve a revisar al momento
+  const recheck = (field: keyof Errors, next: Partial<Values>) => {
+    if (!errors[field]) return;
+    const e = getErrors({ service, date, name, phone, ...next });
+    setErrors((prev) => ({ ...prev, [field]: e[field] }));
+  };
+
+  // Mensaje para WhatsApp
   const fullMessage = () =>
-    [`Servicio: ${service}`, `Fecha: ${dateText}`, message.trim() && `\n${message.trim()}`].filter(Boolean).join("\n");
+    [`Servicio: ${service}`, `Fecha: ${dateTextCap}`, message.trim() && `\n${message.trim()}`]
+      .filter(Boolean)
+      .join("\n");
 
   const handleSubmit = (ev: FormEvent) => {
     ev.preventDefault();
@@ -94,19 +130,21 @@ const ContactForm = () => {
         import.meta.env.VITE_EMAILJS_SERVICE_ID as string,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string,
         {
+          // Estos nombres son los que usa la plantilla de EmailJS: {{from_name}}, {{phone}}, etc.
           to_email: "emmapr2233@gmail.com",
           from_name: name.trim(),
           phone: phone.trim(),
-          date: dateText,
-          message: fullMessage(),
+          whatsapp_link: whatsappLink(phone),
+          service,
+          date: dateTextCap,
+          message: message.trim() || "Sin mensaje adicional.",
         },
         { publicKey: import.meta.env.VITE_EMAILJS_USER_ID as string },
       )
       .then(() => {
         setSent(true);
-        setService(fromService?.name ?? "");
+        setService(preselected);
         setDate(null);
-        setNoDate(false);
         setName("");
         setPhone("");
         setMessage("");
@@ -141,7 +179,7 @@ const ContactForm = () => {
                   aria-checked={selected}
                   onClick={() => {
                     setService(o);
-                    setErrors((e) => ({ ...e, service: undefined }));
+                    setErrors((e) => ({ ...e, service: undefined, date: o === WEB ? undefined : e.date }));
                   }}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-sm transition ${
                     selected ? "border-ink bg-ink text-paper" : "border-line hover:border-ink/50"
@@ -158,36 +196,30 @@ const ContactForm = () => {
 
         {/* 2. Fecha */}
         <Step n="02" title="¿Para cuándo?">
-          <div className="grid gap-6 md:grid-cols-[1fr_200px] md:items-start">
-            <Calendar
-              selectedDate={date}
-              disabled={noDate}
-              onChange={(d) => {
-                setDate(d);
-                setErrors((e) => ({ ...e, date: undefined }));
-              }}
-            />
-            <div className="space-y-4">
-              <div className="rounded-xl bg-paper px-4 py-4">
-                <p className="text-[11px] tracking-[0.2em] text-muted uppercase">Fecha elegida</p>
-                <p className="mt-1 text-base font-medium first-letter:uppercase">
-                  {dateText || <span className="font-normal text-muted">Ninguna todavía</span>}
-                </p>
+          {isWeb ? (
+            <p className="rounded-xl bg-paper px-5 py-4 text-[15px] leading-relaxed text-ink/80">
+              Para proyectos web no hace falta elegir fecha: te contactamos para coordinar una reunión y conocer lo que
+              necesitas.
+            </p>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-[1fr_200px] md:items-start">
+              <Calendar
+                selectedDate={date}
+                onChange={(d) => {
+                  setDate(d);
+                  setErrors((e) => ({ ...e, date: undefined }));
+                }}
+              />
+              <div className="space-y-4">
+                <div className="rounded-xl bg-paper px-4 py-4">
+                  <p className="text-[11px] tracking-[0.2em] text-muted uppercase">Fecha elegida</p>
+                  <p className="mt-1 text-base font-medium first-letter:uppercase">
+                    {dateText || <span className="font-normal text-muted">Ninguna todavía</span>}
+                  </p>
+                </div>
               </div>
-              <label className="flex cursor-pointer items-start gap-3 text-sm">
-                <input
-                  type="checkbox"
-                  checked={noDate}
-                  onChange={(e) => {
-                    setNoDate(e.target.checked);
-                    setErrors((er) => ({ ...er, date: undefined }));
-                  }}
-                  className="mt-0.5 h-4 w-4 accent-[#161616]"
-                />
-                Aún no tengo una fecha definida
-              </label>
             </div>
-          </div>
+          )}
           <FieldError>{errors.date}</FieldError>
         </Step>
 
@@ -202,7 +234,12 @@ const ContactForm = () => {
                 id="cf-name"
                 autoComplete="name"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                maxLength={60}
+                aria-invalid={!!errors.name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  recheck("name", { name: e.target.value });
+                }}
                 placeholder="Tu nombre completo"
                 className={inputClass(errors.name)}
               />
@@ -218,11 +255,22 @@ const ContactForm = () => {
                 inputMode="tel"
                 autoComplete="tel"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                maxLength={20}
+                aria-invalid={!!errors.phone}
+                onChange={(e) => {
+                  // Solo deja escribir dígitos, espacios, guiones, paréntesis y "+"
+                  const v = e.target.value.replace(/[^\d\s()+-]/g, "");
+                  setPhone(v);
+                  recheck("phone", { phone: v });
+                }}
                 placeholder="8888 8888"
                 className={inputClass(errors.phone)}
               />
-              <FieldError>{errors.phone}</FieldError>
+              {errors.phone ? (
+                <FieldError>{errors.phone}</FieldError>
+              ) : (
+                <p className="mt-2 text-xs text-muted">Si no es de Costa Rica, incluye el código de país (ej. +1).</p>
+              )}
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="cf-message" className="mb-2 block text-sm text-muted">

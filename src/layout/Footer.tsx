@@ -15,6 +15,7 @@ const links = [
   { label: "Inicio", to: "/" },
   { label: "Servicios", to: "/services" },
   { label: "Producciones", to: "/productions" },
+  { label: "Desarrollo web", to: "/desarrollo-web" },
   { label: "Contacto", to: "/contact" },
 ];
 
